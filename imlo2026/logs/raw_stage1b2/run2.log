@@ -1,0 +1,212 @@
+== 2026-11-20T18:25:45+00:00 시작 (단계 1b + 단계 2)
+name, memory.total [MiB]
+NVIDIA L4, 23034 MiB
+/dev/root       125G   80G   46G  64% /
+-rw-rw-r-- 1 ubuntu ubuntu  429187200 Nov 20 12:57 /home/ubuntu/kore_v5_step1/docs_bge.npy
+-rw-rw-r-- 1 ubuntu ubuntu 1072967808 Nov 20 14:32 /home/ubuntu/kore_v5_step1/docs_qemb.npy
+-rw-rw-r-- 1 ubuntu ubuntu  429187200 Nov 20 14:59 /home/ubuntu/kore_v5_step1/docs_qemb06.npy
+-rw-rw-r-- 1 ubuntu ubuntu 1716748416 Nov 20 17:32 /home/ubuntu/kore_v5_step1/docs_qemb8.npy
+jinja2 3.1.6
+---- 단계 1b
+[      4s] 남은 디스크 48GB
+경고: 디스크가 60GB보다 적다. 모델을 받다가 멈출 수 있다(100GB 이상 권장).
+[      5s] 이전 결과를 읽었다. 이어서 한다: {'A_bm25': 'ok 58s', 'B_bge': 'ok 397s', 'C_rewrite': 'fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.', 'D_qwen_embed4b': 'ok 5685s', 'E_bge_rerank': 'ok 82s', 'F_qwen_rerank4b': 'fail OutOfMemoryError: CUDA out of memory. Tried to allocate 5.38 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.09 GiB is free. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Of the alloca', 'G_llm_judge': 'ok 0s', 'I_lite06': 'ok 1773s', 'H_qwen8b': 'ok 11069s', 'J_speed': 'fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.'}
+[      5s] 보충 실행: 재작성 임베딩 순위 452개를 지우고 D·E·F·G·I 단계를 다시 열었다
+[      7s] 문서 209564개, 질문 {'kexp': 226, 'klay': 226}, GPU NVIDIA L4, 저장 /home/ubuntu/kore_v5_step1
+[      8s] A_bm25 이미 끝남
+[      8s] B_bge 이미 끝남
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 292/398 [00:00<00:00, 2892.95it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2889.84it/s]
+[    120s] 다시 쓰기 ground 64/226
+[    238s] 다시 쓰기 ground 128/226
+[    343s] 다시 쓰기 ground 192/226
+[    397s] 다시 쓰기 ground 226/226
+[    433s] 다시 쓰기 hyde 64/226
+[    472s] 다시 쓰기 hyde 128/226
+[    510s] 다시 쓰기 hyde 192/226
+[    537s] 다시 쓰기 hyde 226/226
+[    570s] 다시 쓰기 multi 64/226
+[    606s] 다시 쓰기 multi 128/226
+[    641s] 다시 쓰기 multi 192/226
+[    665s] 다시 쓰기 multi 226/226
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   1%|          | 3/391 [00:00<00:52,  7.36it/s]Loading weights:   1%|▏         | 5/391 [00:12<18:46,  2.92s/it]Loading weights: 100%|██████████| 391/391 [00:12<00:00, 32.30it/s]
+/home/ubuntu/kore_job/kore_k1b_job.py:371: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  Mt = torch.from_numpy(np.ascontiguousarray(M)).to(DEV_)
+[    747s] C_rewrite ok 739s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 100/398 [00:00<00:00, 998.80it/s]Loading weights:  50%|█████     | 200/398 [00:00<00:00, 988.11it/s]Loading weights:  75%|███████▌  | 299/398 [00:00<00:00, 984.79it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1005.97it/s]
+[    804s] D_qwen_embed4b ok 57s
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:12<08:33,  1.34s/it]Loading weights: 100%|██████████| 393/393 [00:12<00:00, 32.62it/s]
+[    826s] bge 재순위 klay 50/226
+[    834s] bge 재순위 klay 100/226
+[    842s] bge 재순위 klay 150/226
+[    849s] bge 재순위 klay 200/226
+[    854s] E_bge_rerank ok 50s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 110/398 [00:00<00:00, 1060.84it/s]Loading weights:  55%|█████▍    | 217/398 [00:00<00:00, 1042.37it/s]Loading weights:  81%|████████  | 322/398 [00:00<00:00, 1014.23it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1038.35it/s]
+[    956s] qrr kexp 25/226
+[   1024s] qrr kexp 50/226
+[   1086s] qrr kexp 75/226
+[   1146s] qrr kexp 100/226
+[   1204s] qrr kexp 125/226
+[   1259s] qrr kexp 150/226
+[   1316s] qrr kexp 175/226
+[   1376s] qrr kexp 200/226
+[   1431s] qrr kexp 225/226
+[   1537s] qrr klay 25/226
+[   1667s] qrr klay 50/226
+[   1797s] qrr klay 75/226
+[   1948s] qrr klay 100/226
+[   2076s] qrr klay 125/226
+[   2200s] qrr klay 150/226
+[   2330s] qrr klay 175/226
+[   2461s] qrr klay 200/226
+[   2595s] qrr klay 225/226
+[   2600s] F_qwen_rerank4b ok 1745s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 106/398 [00:00<00:00, 1045.45it/s]Loading weights:  53%|█████▎    | 211/398 [00:00<00:00, 992.46it/s] Loading weights:  78%|███████▊  | 311/398 [00:00<00:00, 960.49it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 964.47it/s]
+[   2647s] LLM 채점 16/5819
+[   2731s] LLM 채점 656/5819
+[   2823s] LLM 채점 1296/5819
+[   2916s] LLM 채점 1936/5819
+[   3009s] LLM 채점 2576/5819
+[   3098s] LLM 채점 3216/5819
+[   3186s] LLM 채점 3856/5819
+[   3275s] LLM 채점 4496/5819
+[   3364s] LLM 채점 5136/5819
+[   3445s] LLM 채점 5776/5819
+[   3451s] G_llm_judge ok 850s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  30%|███       | 94/310 [00:00<00:00, 929.67it/s]Loading weights:  60%|██████    | 187/310 [00:00<00:00, 926.71it/s]Loading weights:  92%|█████████▏| 286/310 [00:00<00:00, 942.48it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 959.07it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 99/310 [00:00<00:00, 967.22it/s]Loading weights:  63%|██████▎   | 196/310 [00:00<00:00, 920.18it/s]Loading weights:  95%|█████████▍| 293/310 [00:00<00:00, 930.26it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 969.83it/s]
+[   3471s] qrr06 kexp 25/226
+[   3471s] qrr06 kexp 50/226
+[   3471s] qrr06 kexp 75/226
+[   3472s] qrr06 kexp 100/226
+[   3472s] qrr06 kexp 125/226
+[   3473s] qrr06 kexp 150/226
+[   3473s] qrr06 kexp 175/226
+[   3474s] qrr06 kexp 200/226
+[   3474s] qrr06 kexp 225/226
+[   3483s] qrr06 klay 25/226
+[   3493s] qrr06 klay 50/226
+[   3503s] qrr06 klay 75/226
+[   3514s] qrr06 klay 100/226
+[   3523s] qrr06 klay 125/226
+[   3533s] qrr06 klay 150/226
+[   3544s] qrr06 klay 175/226
+[   3554s] qrr06 klay 200/226
+[   3562s] qrr06 klay 225/226
+[   3564s] I_lite06 ok 112s
+[   3564s] H_qwen8b 이미 끝남
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 293/398 [00:00<00:00, 2881.12it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2919.71it/s]
+[   3687s] 속도 gen_rewrite: {'ms_median': 2722.6, 'ms_mean': 2857.0, 'n': 40, 'vram_gb': 8.4}
+[   3953s] 속도 gen_hyde: {'ms_median': 6491.7, 'ms_mean': 6470.7, 'n': 40, 'vram_gb': 8.1}
+[   4192s] 속도 gen_multi: {'ms_median': 5977.3, 'ms_mean': 5798.7, 'n': 40, 'vram_gb': 8.1}
+[   4295s] 속도 judge_20docs: {'ms_median': 2351.0, 'ms_mean': 2477.0, 'n': 40, 'vram_gb': 13.63}
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:11<08:27,  1.32s/it]Loading weights: 100%|██████████| 393/393 [00:11<00:00, 32.95it/s]
+[   4316s] 속도 ce_20docs: {'ms_median': 124.9, 'ms_mean': 129.8, 'n': 40, 'vram_gb': 1.38}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3678.70it/s]
+[   4347s] 속도 qrr06_20docs: {'ms_median': 620.8, 'ms_mean': 669.0, 'n': 40, 'vram_gb': 9.12}
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 218.00it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 118/398 [00:00<00:00, 1170.22it/s]Loading weights:  59%|█████▉    | 236/398 [00:00<00:00, 1052.12it/s]Loading weights:  86%|████████▌ | 342/398 [00:00<00:00, 980.97it/s] Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1030.51it/s]
+[   4502s] 속도 qrr4_20docs: {'ms_median': 2542.3, 'ms_mean': 2636.3, 'n': 40, 'vram_gb': 16.65}
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 227.04it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 91/399 [00:00<00:00, 894.15it/s]Loading weights:  48%|████▊     | 190/399 [00:00<00:00, 947.42it/s]Loading weights:  73%|███████▎  | 290/399 [00:00<00:00, 970.78it/s]Loading weights:  97%|█████████▋| 388/399 [00:00<00:00, 957.09it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 966.40it/s]
+[   4738s] 속도 qrr8_20docs: {'ms_median': 3478.6, 'ms_mean': 3515.6, 'n': 40, 'vram_gb': 20.71}
+[   4738s] J_speed ok 1174s
+[   4739s] 단계: {"A_bm25": "ok 58s", "B_bge": "ok 397s", "C_rewrite": "ok 739s", "H_qwen8b": "ok 11069s", "J_speed": "ok 1174s", "D_qwen_embed4b": "ok 57s", "E_bge_rerank": "ok 50s", "F_qwen_rerank4b": "ok 1745s", "G_llm_judge": "ok 850s", "I_lite06": "ok 112s"}
+[   4739s] 끝. 이 파일을 내려받아 올려 줘: /home/ubuntu/kore_v5_step1/result.json  (5.2MB)
+---- 단계 2 (새 단계는 29456초 안에서만 시작)
+[     10s] 문서 209564개, 인용이 풀린 문서 61446개, 질문 {'dlay': 104, 'dexp': 104}, GPU NVIDIA L4
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 110/398 [00:00<00:00, 1094.58it/s]Loading weights:  55%|█████▌    | 220/398 [00:00<00:00, 1018.76it/s]Loading weights:  81%|████████▏ | 324/398 [00:00<00:00, 1002.56it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1023.20it/s]
+/home/ubuntu/kore_job/kore_k2_job.py:199: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  self.M = torch.from_numpy(np.ascontiguousarray(M)).to(DEV_)
+[    130s] S1_embed_base ok 120s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 104/398 [00:00<00:00, 1015.04it/s]Loading weights:  52%|█████▏    | 206/398 [00:00<00:00, 984.14it/s] Loading weights:  77%|███████▋  | 305/398 [00:00<00:00, 943.71it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 952.53it/s]
+[    192s] 생성 sub 32/104
+[    211s] 생성 sub 64/104
+[    227s] 생성 sub 96/104
+[    231s] 생성 sub 104/104
+[    290s] 생성 rw 32/104
+[    359s] 생성 rw 64/104
+[    420s] 생성 rw 96/104
+[    434s] 생성 rw 104/104
+[    435s] S2_gen_sub_rewrite ok 305s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 106/398 [00:00<00:00, 1047.93it/s]Loading weights:  53%|█████▎    | 211/398 [00:00<00:00, 1037.48it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1380.11it/s]
+[    540s] S3_embed_gen ok 106s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 102/399 [00:00<00:00, 992.27it/s]Loading weights:  51%|█████     | 202/399 [00:00<00:00, 868.80it/s]Loading weights:  76%|███████▌  | 304/399 [00:00<00:00, 905.60it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 946.21it/s]
+[    754s] 8B 재순위(기본 후보) 10/208문항, 문서 1000/12480, 8.1개/초
+[    873s] 8B 재순위(기본 후보) 20/208문항, 문서 2000/12480, 8.3개/초
+[    995s] 8B 재순위(기본 후보) 30/208문항, 문서 3000/12480, 8.3개/초
+[   1136s] 8B 재순위(기본 후보) 40/208문항, 문서 4000/12480, 7.9개/초
+[   1252s] 8B 재순위(기본 후보) 50/208문항, 문서 5000/12480, 8.1개/초
+[   1382s] 8B 재순위(기본 후보) 60/208문항, 문서 6000/12480, 8.0개/초
+[   1507s] 8B 재순위(기본 후보) 70/208문항, 문서 7000/12480, 8.0개/초
+[   1620s] 8B 재순위(기본 후보) 80/208문항, 문서 8000/12480, 8.1개/초
+[   1749s] 8B 재순위(기본 후보) 90/208문항, 문서 9000/12480, 8.1개/초
+[   1862s] 8B 재순위(기본 후보) 100/208문항, 문서 10000/12480, 8.1개/초
+[   1938s] 8B 재순위(기본 후보) 110/208문항, 문서 10520/12480, 8.1개/초
+[   1962s] 8B 재순위(기본 후보) 120/208문항, 문서 10720/12480, 8.1개/초
+[   1989s] 8B 재순위(기본 후보) 130/208문항, 문서 10920/12480, 8.0개/초
+[   2021s] 8B 재순위(기본 후보) 140/208문항, 문서 11120/12480, 8.0개/초
+[   2053s] 8B 재순위(기본 후보) 150/208문항, 문서 11320/12480, 8.0개/초
+[   2085s] 8B 재순위(기본 후보) 160/208문항, 문서 11520/12480, 7.9개/초
+[   2112s] 8B 재순위(기본 후보) 170/208문항, 문서 11720/12480, 7.9개/초
+[   2142s] 8B 재순위(기본 후보) 180/208문항, 문서 11920/12480, 7.9개/초
+[   2171s] 8B 재순위(기본 후보) 190/208문항, 문서 12120/12480, 7.9개/초
+[   2201s] 8B 재순위(기본 후보) 200/208문항, 문서 12320/12480, 7.9개/초
+[   2225s] 8B 재순위(기본 후보) 208/208문항, 문서 12480/12480, 7.8개/초
+[   2226s] S4_rr8_base ok 1685s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 86/398 [00:00<00:00, 850.22it/s]Loading weights:  48%|████▊     | 193/398 [00:00<00:00, 973.07it/s]Loading weights:  73%|███████▎  | 291/398 [00:00<00:00, 957.56it/s]Loading weights:  97%|█████████▋| 387/398 [00:00<00:00, 895.12it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 934.78it/s]
+[   2367s] S5_gen_hop2 ok 141s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  41%|████      | 162/398 [00:00<00:00, 1597.64it/s]Loading weights:  81%|████████  | 322/398 [00:00<00:00, 1240.45it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1209.69it/s]
+[   2466s] S6_expand ok 99s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 95/399 [00:00<00:00, 895.76it/s]Loading weights:  52%|█████▏    | 206/399 [00:00<00:00, 1016.97it/s]Loading weights:  77%|███████▋  | 308/399 [00:00<00:00, 994.54it/s] Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1025.50it/s]
+[   2658s] 8B 재순위(모은 후보 전부) 10/104문항, 문서 805/7780, 8.0개/초
+[   2756s] 8B 재순위(모은 후보 전부) 20/104문항, 문서 1592/7780, 8.0개/초
+[   2841s] 8B 재순위(모은 후보 전부) 30/104문항, 문서 2323/7780, 8.2개/초
+[   2957s] 8B 재순위(모은 후보 전부) 40/104문항, 문서 3145/7780, 7.9개/초
+[   3037s] 8B 재순위(모은 후보 전부) 50/104문항, 문서 3776/7780, 7.9개/초
+[   3144s] 8B 재순위(모은 후보 전부) 60/104문항, 문서 4545/7780, 7.8개/초
+[   3217s] 8B 재순위(모은 후보 전부) 70/104문항, 문서 5114/7780, 7.8개/초
+[   3311s] 8B 재순위(모은 후보 전부) 80/104문항, 문서 5857/7780, 7.8개/초
+[   3407s] 8B 재순위(모은 후보 전부) 90/104문항, 문서 6593/7780, 7.8개/초
+[   3510s] 8B 재순위(모은 후보 전부) 100/104문항, 문서 7469/7780, 7.8개/초
+[   3550s] 8B 재순위(모은 후보 전부) 104/104문항, 문서 7780/7780, 7.8개/초
+[   3551s] S7_rr8_rest ok 1085s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 98/310 [00:00<00:00, 975.32it/s]Loading weights:  63%|██████▎   | 196/310 [00:00<00:00, 964.06it/s]Loading weights:  95%|█████████▍| 293/310 [00:00<00:00, 962.40it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 997.17it/s]
+[   3599s] 0.6B 재순위 10/208문항, 문서 1805/20260, 44.8개/초
+[   3639s] 0.6B 재순위 20/208문항, 문서 3592/20260, 45.2개/초
+[   3676s] 0.6B 재순위 30/208문항, 문서 5323/20260, 45.5개/초
+[   3726s] 0.6B 재순위 40/208문항, 문서 7145/20260, 42.7개/초
+[   3765s] 0.6B 재순위 50/208문항, 문서 8776/20260, 42.5개/초
+[   3814s] 0.6B 재순위 60/208문항, 문서 10545/20260, 41.3개/초
+[   3852s] 0.6B 재순위 70/208문항, 문서 12114/20260, 41.3개/초
+[   3893s] 0.6B 재순위 80/208문항, 문서 13857/20260, 41.5개/초
+[   3936s] 0.6B 재순위 90/208문항, 문서 15593/20260, 41.3개/초
+[   3977s] 0.6B 재순위 100/208문항, 문서 17469/20260, 41.8개/초
+[   4000s] 0.6B 재순위 110/208문항, 문서 18300/20260, 41.5개/초
+[   4005s] 0.6B 재순위 120/208문항, 문서 18500/20260, 41.5개/초
+[   4010s] 0.6B 재순위 130/208문항, 문서 18700/20260, 41.4개/초
+[   4018s] 0.6B 재순위 140/208문항, 문서 18900/20260, 41.2개/초
+[   4026s] 0.6B 재순위 150/208문항, 문서 19100/20260, 40.9개/초
+[   4033s] 0.6B 재순위 160/208문항, 문서 19300/20260, 40.7개/초
+[   4038s] 0.6B 재순위 170/208문항, 문서 19500/20260, 40.7개/초
+[   4045s] 0.6B 재순위 180/208문항, 문서 19700/20260, 40.5개/초
+[   4051s] 0.6B 재순위 190/208문항, 문서 19900/20260, 40.5개/초
+[   4057s] 0.6B 재순위 200/208문항, 문서 20100/20260, 40.3개/초
+[   4063s] 0.6B 재순위 208/208문항, 문서 20260/20260, 40.2개/초
+[   4063s] S8_rr06 ok 511s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 99/399 [00:00<00:00, 989.26it/s]Loading weights:  50%|████▉     | 198/399 [00:00<00:00, 946.45it/s]Loading weights:  73%|███████▎  | 293/399 [00:00<00:00, 926.64it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1134.84it/s]
+[   4282s] 8B 재순위(맞춤 지시문) 10/104문항, 문서 1000/10400, 7.8개/초
+[   4405s] 8B 재순위(맞춤 지시문) 20/104문항, 문서 2000/10400, 7.9개/초
+[   4531s] 8B 재순위(맞춤 지시문) 30/104문항, 문서 3000/10400, 7.9개/초
+[   4677s] 8B 재순위(맞춤 지시문) 40/104문항, 문서 4000/10400, 7.6개/초
+[   4797s] 8B 재순위(맞춤 지시문) 50/104문항, 문서 5000/10400, 7.8개/초
+[   4932s] 8B 재순위(맞춤 지시문) 60/104문항, 문서 6000/10400, 7.7개/초
+[   5061s] 8B 재순위(맞춤 지시문) 70/104문항, 문서 7000/10400, 7.7개/초
+[   5179s] 8B 재순위(맞춤 지시문) 80/104문항, 문서 8000/10400, 7.8개/초
+[   5312s] 8B 재순위(맞춤 지시문) 90/104문항, 문서 9000/10400, 7.8개/초
+[   5430s] 8B 재순위(맞춤 지시문) 100/104문항, 문서 10000/10400, 7.8개/초
+[   5487s] 8B 재순위(맞춤 지시문) 104/104문항, 문서 10400/10400, 7.8개/초
+[   5488s] S9_rr8_taskB ok 1424s
+[   5488s] 단계: {"S1_embed_base": "ok 120s", "S2_gen_sub_rewrite": "ok 305s", "S3_embed_gen": "ok 106s", "S4_rr8_base": "ok 1685s", "S5_gen_hop2": "ok 141s", "S6_expand": "ok 99s", "S7_rr8_rest": "ok 1085s", "S8_rr06": "ok 511s", "S9_rr8_taskB": "ok 1424s"}
+[   5488s] 끝: /home/ubuntu/kore_v5_step1/result_k2.json (1.8MB), 질문당 모은 후보 평균 174.8개
+== 2026-11-20T21:16:20+00:00 끝, 종료 코드 0 0

@@ -1,0 +1,13 @@
+# Lower bounds taken from the code (e.g. "transformers>=4.51,<6" in colab/v6_index_gen_kaggle_cell.py).
+# The exact versions used in the real GPU runs were NOT recorded in the logs; this is not a lock file.
+# kore/ (early prototype) and all scoring scripts except recalc_k1.py need only the standard library + numpy.
+numpy>=1.24
+scipy>=1.10            # kore_k1b_job.py
+scikit-learn>=1.2      # kore_k1b_job.py, v5/v5_dev_eval.py (CountVectorizer for BM25)
+torch>=2.1             # GPU jobs (bf16 on L4)
+transformers>=4.51,<6  # Qwen3 models need >=4.51
+accelerate
+peft                   # LoRA (kore_k7_job.py)
+huggingface_hub        # snapshot_download in the Kaggle cells
+jinja2>=3.1            # chat templates (installed by run_job*.sh)
+# pytest is not needed for this package (the repo's test suite lives on GitHub).

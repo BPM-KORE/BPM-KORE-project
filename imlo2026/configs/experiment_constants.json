@@ -1,0 +1,82 @@
+{
+ "_note": "Values copied from the code; none of them were re-measured. 'source' gives the file (and line) they were read from. Report-only values that no code file contains are listed under report_values_not_in_code.",
+ "benchmark": {
+  "name": "KoBLEX",
+  "repo": "https://github.com/daehuikim/KoBLEX",
+  "commit": "1a2d225be33a70ebf91e2b6369acf27551dcfbb4",
+  "license": "CC BY-NC 4.0",
+  "source": "kore_code/brev2/remote/kore_k1b_job.py:12"
+ },
+ "models": {
+  "embedding": "Qwen/Qwen3-Embedding-8B",
+  "reranker": "Qwen/Qwen3-Reranker-8B",
+  "embedding_small": "Qwen/Qwen3-Embedding-4B",
+  "generator": "Qwen/Qwen3-4B-Instruct-2507",
+  "generator_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source": "kore_code/brev2/remote/kore_k7_job.py:31-32"
+ },
+ "retrieval": {
+  "DEPTH": 100,
+  "SUB_DEPTH": 50,
+  "RERANK_CHARS": 1500,
+  "DOC_MAXLEN": 512,
+  "TAKE": {
+   "q": 100,
+   "q4": 50,
+   "sub": 30,
+   "rw": 30,
+   "hop2": 30,
+   "idx": 60
+  },
+  "rerank_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+  "source": "kore_code/brev2/remote/kore_k7_job.py:33-36"
+ },
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "task_type": "CAUSAL_LM",
+  "source": "kore_code/brev2/remote/kore_k7_job.py:516-517"
+ },
+ "training": {
+  "SEED": 20261122,
+  "LR": 0.0001,
+  "WARM": 30,
+  "GROUP": 4,
+  "TRAIN_MAXLEN": 768,
+  "N_VAL": 300,
+  "N_VAL_USE": 200,
+  "TRAIN_SEC_default": 6000,
+  "dtype": "bfloat16 (float16 fallback for embeddings/reranking when bf16 unsupported)",
+  "source": "kore_code/brev2/remote/kore_k7_job.py:29,376,375"
+ },
+ "evaluation": {
+  "split_seed": 20261121,
+  "dev": 113,
+  "test": 113,
+  "bootstrap_resamples": 5000,
+  "bootstrap_rng": "random.Random(0)",
+  "ci": "95% percentile",
+  "adoption_gate_dev": 0.015,
+  "dev_thresholds": {
+   "paths_without_generation": 0.015,
+   "paths_with_generation": 0.03
+  },
+  "source": "kore_code/scripts/score_k3.py:13,42-44 (split seed is documented in project notes; the split script was not found)"
+ },
+ "report_values_not_in_code": [
+  "14,096 training pairs",
+  "3,220 trained pairs (23%)",
+  "loss 0.86 -> 0.20-0.25",
+  "L4 price 0.845 USD/h",
+  "latency 11.7 s / 6.3 s",
+  "cost 2.7 / 1.5 USD per 1,000 queries",
+  "all v7 Recall@10 values"
+ ]
+}

@@ -1,99 +1,113 @@
 # KORE: Knowledge Orchestration & Retrieval Engine
 
-기존 언어모델에 붙이는 전문지식 검색·선택 엔진을 만드는 3인 연구 프로토타입이다.
-질문에 **실제로 도움이 될 지식**을 골라서 모델에 넘기는 방법을 연구하고, 단순 RAG와 같은 조건에서 비교한다.
+KORE is a student research project on retrieval for language models. This repository holds two layers of work:
 
-> **상태(2026-10-23)**: 뼈대, 실험 러너, 무료 오픈 모델 생성기, 기여도 라벨링, 데이터 점검 도구가 코드로 있다. 모델을 올리는 부분은 GPU가 없는 환경에서 만들어서 Colab 점검 셀(`notebooks/02`)로 처음 확인해야 한다. KORE 선택기가 단순 유사도 선택보다 낫다는 것, 연구 가설 H1·H2·H3, 그리고 독창성은
-> **아직 하나도 검증되지 않았다.** 샘플 데이터(15문서·9질문)는 배관 점검용이라 어떤 결론도 뒷받침하지 못한다.
+1. **`kore/`: the early prototype library** (Oct 2026): a standard-library-only knowledge-selection framework with BM25
+   retrieval, an experiment runner, labeling and evaluation tools. It runs on a CPU.
+2. **`imlo2026/`: the research code behind the IMLO 2026 report** (Nov 2026), *"Closing the Expert–Non-Expert AI Gap:
+   Bottleneck Migration and Human-Authored Query Evaluation in Statutory Retrieval"*. It evaluates a two-stage pipeline
+   (Qwen3-Embedding-8B top-100 → Qwen3-Reranker-8B) on the KoBLEX Korean statute benchmark, and a LoRA-fine-tuned
+   reranker (v7) trained on LLM-synthesized everyday-language queries.
 
-## 빠른 시작
+The earlier Korean README is kept as [`README.ko.md`](README.ko.md); the other Korean documents (`docs/`, `team/`,
+`claude/`) are unchanged. Nothing from the earlier development history was removed.
 
-```bash
-pip install -e ".[dev]"
-python -m pytest -q
-python -m kore validate --knowledge data/sample_knowledge.csv --questions data/sample_eval.csv
-python -m kore run --config configs/default.json \
-    --knowledge data/sample_knowledge.csv --questions data/sample_eval.csv --out results/sample_run
-python -m kore search "Which planet is the largest in the Solar System?" --knowledge data/sample_knowledge.csv
+> **Status and honesty note.** The IMLO code was recovered from the team's archives and added with only path/name edits.
+> The full GPU experiments were **not re-run** when it was added. Scoring code for stages 1 and 3 was re-run on the
+> recorded raw results and reproduced the recorded outputs. The code that scored the 120 human-authored queries, the
+> dev/test split generator, and the v7 result files were not recoverable, so those report numbers are **unverified**
+> here. See [`imlo2026/REPORT_CODE_MAPPING.md`](imlo2026/REPORT_CODE_MAPPING.md) for a statement-by-statement table and
+> [`imlo2026/REPRODUCIBILITY.md`](imlo2026/REPRODUCIBILITY.md) for what was and was not run.
+> The prototype's own hypotheses (H1–H3) remain unproven; sample data in `data/` is for plumbing tests only.
+
+## Repository layout
+
+```
+kore/                 early prototype library (stdlib only): schemas, io, BM25 retrieval, selectors, evaluation, runner, CLI
+tests/                pytest suite for the prototype library (226 tests)
+configs/, data/       prototype configs and tiny sample data (not research results)
+notebooks/, docs/, team/, claude/, experiments/   earlier notebooks, notes and experiments (mostly Korean)
+imlo2026/             research code for the IMLO 2026 report
+  kore_code/
+    brev2/remote/     GPU jobs: kore_k1b_job.py (stage 1), kore_k2_job.py (stage 2), kore_k3_job.py (stage 3), kore_k7_job.py (v7)
+    brev2/scripts/    launchers and result verifiers for the rented GPU instance
+    scripts/          scoring (score_k1/k2/k3/k7), independent recomputation (recalc_k*), job builders (make_k1b, make_k7)
+    v5/               corpus metadata / citation graph, dev-set tools, prompts for synthetic query construction
+    colab/            Kaggle cells that generate synthetic training queries
+    early_prototypes/ the v2, v3, v4, v6 notebooks, code cells extracted verbatim
+    verification/     gold-mapping rebuild script (used to check the scorer's inputs)
+  logs/               recorded run logs and score outputs of stages 1, 1b/2, 3
+  configs/experiment_constants.json   constants read from the code, with source lines
+  REPRODUCIBILITY.md, REPORT_CODE_MAPPING.md, MANIFEST.md, manifest.json, requirements.txt
 ```
 
-핵심 코드는 표준 라이브러리만 쓰고 CPU에서 돈다. 파이썬 3.10 이상이 필요하다. 돈이 드는 API는 쓰지 않는다.
+Paths inside `imlo2026/manifest.json` are relative to the submission ZIP root: `kore/`, `configs/` and `pyproject.toml`
+appear there too, and live at this repository's root. The ZIP itself is a separate submission artifact and is not stored in git.
 
-**처음 하는 사람은 [`docs/START.md`](docs/START.md)(GitHub에 올리고 Colab에서 돌리기)와 [`docs/TASKS.md`](docs/TASKS.md)(누가 무엇을)부터 읽는다.**
+## Environment and installation
 
-### Colab에서 한 번에
+* Python 3.10+. The prototype library and its tests need no third-party packages beyond `pytest`:
+  ```bash
+  pip install -e ".[dev]"
+  python -m pytest -q          # 226 passed when this README was written
+  ```
+* The IMLO research code needs `imlo2026/requirements.txt` (numpy, scipy, scikit-learn, torch, transformers>=4.51, peft, accelerate,
+  huggingface_hub, jinja2). These are lower bounds; the exact versions of the original GPU runs were not recorded.
+  GPU stages ran on an NVIDIA L4 (24 GB); query generation ran on a Kaggle T4. Scoring scripts need no GPU.
+* Environment variables used by the research code: `KORE_OUT_DIR`, `KORE_KOBLEX_DIR` (GPU jobs), `KORE_WORK`
+  (working directory with gold mapping, split and corpus metadata for the scorers), `KORE_KOBLEX_SRC`, `KORE_FAKE=1`
+  (tiny fake models; tests plumbing only).
 
-`notebooks/01_colab_quickstart.ipynb`의 첫 코드 셀 하나만 실행하면 설치, 테스트, 검증, 샘플 실험이 끝난다.
-셀 맨 위의 `REPO_URL`을 팀 저장소 주소로 바꾼다. 결과는 Drive에 저장되고, 연결이 끊겨도 같은 셀을 다시 실행하면 이어서 돈다.
+## Running the retrieval pipeline (research code)
 
-## 명령 한눈에
+```bash
+cd imlo2026/kore_code
+# 1. Stage 1: corpus (209,564 KoBLEX statutory units), embeddings, baselines   [GPU]
+python brev2/remote/kore_k1b_job.py
+# 2. Stage 2 / 3: candidate paths + reranking of all candidates                [GPU]
+python brev2/remote/kore_k2_job.py ; python brev2/remote/kore_k3_job.py
+# 3. Scoring against gold labels (kept outside the job outputs)
+KORE_WORK=/path/to/work python scripts/score_k3.py result_k3.json
+```
 
-| 명령 | 하는 일 | 주로 쓰는 사람 |
+The jobs resume after an interruption and write to `KORE_OUT_DIR` (default `~/kore_v5_step1`). They clone KoBLEX at the pinned commit.
+
+## Running v7 training and evaluation (research code)
+
+1. Generate training texts with `colab/v7_train_gen_kaggle_cell.py` (and optionally `colab/v6_index_gen_kaggle_cell.py`) on a Kaggle GPU;
+   put `v7_train.zip` / `v6_index.zip` in `KORE_OUT_DIR`.
+2. `python brev2/remote/kore_k7_job.py` (needs `result_k3.json` and the document embeddings from stage 3). It LoRA-trains Qwen3-Reranker-8B
+   (r=16, alpha=32, q/k/v/o, lr 1e-4, seed 20261122, 6,000 s budget), reranks candidates, and, if `khum.json` exists, the human-authored queries.
+3. `python scripts/score_k7.py result_k3.json result_k7.json`.
+
+`kore_k7_job.py` is generated by `scripts/make_k7.py` (first 366 lines of the k3 job + `scripts/k7_tail.py`); regenerating it reproduces the file byte-for-byte.
+**The v7 path has not been executed end-to-end in this repository**: no GPU was available, and the training data and result files were not recoverable.
+
+## Experiment method and reproducibility
+
+* Data: KoBLEX (226 questions in expert and everyday-language versions); a 3-stage LLM pipeline builds synthetic everyday queries; 120 human-authored queries were written blind by two team members.
+* Split: 113 dev / 113 test, seed 20261121. Selection and thresholds use dev only; the test half is accessed under preregistered rules.
+* Metric: Recall@10 (share of gold articles in the top 10); paired bootstrap, 5,000 resamples, `random.Random(0)`, 95% percentile CI;
+  win if the lower bound is above 0, loss if the upper bound is below 0, otherwise inconclusive.
+* Comparison: strongest public baseline = Qwen3-Embedding-8B (top 100) + Qwen3-Reranker-8B.
+* Reproduction status per statement: `imlo2026/REPORT_CODE_MAPPING.md`.
+
+## Data and model sources and terms
+
+| Item | Source | Terms |
 |---|---|---|
-| `kore doctor` | 파이썬, GPU, 패키지, 데이터 폴더 점검 | A |
-| `kore ingest` | 붙여 넣은 원문(법령, 안내문, 위키)을 문서 CSV와 출처 기록으로 자른다 | B |
-| `kore validate` | 데이터 계약 검증 | B, C |
-| `kore stats` | 데이터 건강 점검(규모, 균형, 복사 위험, 중복, 후보 재현율, 출처) | B, C |
-| `kore split` | 질문을 분야별로 층화해 train/dev/test 배정. 질문을 늘려 다시 나눌 때는 `--keep-from` | C |
-| `kore run` | 조건별 실험(`--generator hf`면 무료 오픈 모델로 생성) | A |
-| `kore screen` | 닫힌북 필터와 분야 게이트 | A, C |
-| `kore tune` | 가중치 탐색(train·dev만) | A |
-| `kore label` / `label-report` | 문서 기여도 라벨링과 H1·H2 예비 분석 | A |
-| `kore blind-export` / `blind-score` | 사람 블라인드 채점표 만들기와 채점 | A, B, C |
-| `kore retrieval-eval` | 검색기 설정 비교(BM25, 토크나이저, 임베딩 하이브리드), train·dev만 | A |
-| `kore search` | 질문 하나로 검색 결과 보기 | 모두 |
+| KoBLEX | https://github.com/daehuikim/KoBLEX @ `1a2d225be33a70ebf91e2b6369acf27551dcfbb4` | CC BY-NC 4.0; not redistributed here |
+| Qwen3-Embedding-8B, Qwen3-Reranker-8B, Qwen3-4B-Instruct-2507 (rev. `cdbee75f…`) | Hugging Face `Qwen/…` | Apache-2.0 per model cards |
+| Other small models used in ablations (Qwen3 4B/0.6B, bge-m3, bge-reranker-v2-m3) | Hugging Face | licences not re-checked |
+| Synthetic training texts, human-authored queries, gold labels, split file | team-generated | not in this repository |
 
-## 구조
+## Implemented vs. not yet reproduced
 
-```
-kore/
-  schemas.py          데이터 계약(KnowledgeItem, EvalQuestion)
-  io.py               knowledge/evaluation 읽기와 검증
-  tokenize.py         한국어·영어 혼용 토크나이저(CPU)
-  retrieval.py        BM25 검색기, 분야 라우팅, 질문어 IDF
-  dense.py            선택 사항: 임베딩 + BM25 하이브리드 검색(torch 필요)
-  retrieval_eval.py   검색기 비교
-  selector.py         similarity(기준선)와 kore(가중 점수) 선택기
-  evaluation.py       Recall/Precision/Hit/MRR, 루브릭, 부트스트랩 구간, 쌍체 비교
-  generation.py       생성기(추출형 기준선, 무료 Hugging Face 모델 HFGenerator, 프롬프트 버전 기록)
-  pipeline.py         재개 가능한 실험 러너(no_retrieval / vanilla_rag / kore / ablation / gold_context)
-  tuning.py           가중치 탐색(test 분할을 구조적으로 거부)
-  memory.py           검색 경험 기록(test 질문은 기록 거부)
-  knowledge_graph.py  관계 파일 형식과 검증(MVP에서는 검색에 쓰지 않음)
-  labeling.py         문서 기여도 라벨링과 H1·H2 분석(ΔQ)
-  stats.py            데이터 건강 점검
-  screen.py           닫힌북 필터, 분야 게이트
-  ingest.py           원문 → 문서 CSV 변환
-  blind.py            사람 블라인드 채점표와 채점
-  doctor.py           환경 점검
-  splits.py           분할과 누출 점검
-  cli.py              위 명령의 입구
-tests/                pytest
-data/                 샘플 데이터(실제 데이터는 knowledge.csv, evaluation.csv)
-configs/              실험 설정 JSON
-notebooks/            Colab 노트북(01 빠른 시작, 02 GPU 실행, 03 B·C 데이터 작업)
-docs/                 DECISIONS(결정), TASKS(할 일), CONTRACT(데이터 계약), BOUNDARIES(작업 경계), PROTOCOL(실험 규칙), REPORT(보고서)
-results/              실험 결과(실행마다 하위 폴더 + 산출 보고서)
-app.py                Gradio 데모
-CLAUDE.md             Claude Code가 읽는 규칙
-```
+| Implemented and present | Present but not re-run here | Not present / unverified |
+|---|---|---|
+| Prototype library and tests (226 pass); stage 1/2/3 jobs; scorers and recomputation scripts; v7 job and generator scripts; early notebooks | All GPU stages; Kaggle query generation; v7 training | Human-query scorer; split-generation script; v7 result files and adapter; timing/cost logs; leakage and error-analysis scripts |
 
-## 문서
+## Other documents
 
-- [처음 시작하기](docs/START.md): GitHub 조직·저장소·토큰, Colab 실행, B·C의 데이터 올리기
-- [결정 기록](docs/DECISIONS.md): 언어, 모델, 분야, 규모, 지표, 게이트와 그 근거
-- [할 일](docs/TASKS.md): A·B·C별 작업과 7주 계획
-- [데이터·인터페이스 계약](docs/CONTRACT.md): B와 C가 만들 파일의 열과 규칙
-- [작업 경계](docs/BOUNDARIES.md): 누가 어느 파일을 맡고 어떻게 합치는가
-- [실험 프로토콜](docs/PROTOCOL.md): 사전 등록, test 규칙, 통계, 보고 규칙
-- [검토 보고서](docs/REPORT_2026-10-23.md): 확정과 미검증의 구분, 실현 가능성, 수정 제안, 선행연구 겹침
-
-## 데모
-
-```bash
-pip install -e ".[demo]"
-python app.py
-```
-
-Gradio가 필요하다. 검색 함수는 테스트로 검사하고, UI 객체가 만들어지는 것까지는 gradio 6.30.0에서 확인했다.
-브라우저에서 버튼을 눌러 보는 것까지는 해 보지 못했으니, 처음 실행하면 화면 동작을 직접 확인한다.
+[`README.ko.md`](README.ko.md) (earlier Korean README with prototype commands) · [`docs/CONTRACT.md`](docs/CONTRACT.md) · [`docs/DECISIONS.md`](docs/DECISIONS.md) ·
+[`docs/PROTOCOL.md`](docs/PROTOCOL.md) · [`imlo2026/PACKAGING_REPORT.md`](imlo2026/PACKAGING_REPORT.md)

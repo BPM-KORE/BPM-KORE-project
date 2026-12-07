@@ -1,0 +1,633 @@
+{
+ "package": "IMLO_Fall_2026_Python_Code",
+ "built": "2026-12-08",
+ "python_files": 53,
+ "python_bytes": 1066164,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 6983,
+   "sha256": "a78a456c7ee4f43df254d2f1e0da05ae63dd2bd6885cb61c5148fec59b57fccd"
+  },
+  {
+   "path": "REPORT_CODE_MAPPING.md",
+   "bytes": 7590,
+   "sha256": "f2e60f30d24b1d2bc48f48de6d8d02270bb0eede8660e6d1e7a735615ac210d2"
+  },
+  {
+   "path": "REPRODUCIBILITY.md",
+   "bytes": 5881,
+   "sha256": "c3ac19b137b395d939bc6f7e5e18f3e37657a5a22abd8e6bc7e89d8e404a6870"
+  },
+  {
+   "path": "configs/default.json",
+   "bytes": 323,
+   "sha256": "4d49d6ce9cf3dabda378e75143fd4e265b9fc374dcd676f568281f4e96e31947"
+  },
+  {
+   "path": "configs/experiment_constants.json",
+   "bytes": 2362,
+   "sha256": "08d3c933a7e8d6ca1f692ae058327e7d8e3369256b336bb7829bc145aef902f6"
+  },
+  {
+   "path": "configs/generator.json",
+   "bytes": 586,
+   "sha256": "5e7c3fdcfe190038ea5e900e0a4f4def8ce6d69fbfed3690b83ef382369eb299"
+  },
+  {
+   "path": "configs/generator_fallback_qwen25_3b.json",
+   "bytes": 506,
+   "sha256": "cce66ef57701545928fdd106a3d492c4b2185b19d00d0bd5b7857f0710a4378c"
+  },
+  {
+   "path": "configs/generator_transfer_exaone.json",
+   "bytes": 758,
+   "sha256": "cda114f139d5940c4570769de5a1dcd5b75de9335e1f6860b2d8f6aa52efe590"
+  },
+  {
+   "path": "configs/hybrid.json",
+   "bytes": 438,
+   "sha256": "18a927c24529c35f96dbb63c9cf1fb48f93577e1762456331bdc010729ad82a0"
+  },
+  {
+   "path": "kore/__init__.py",
+   "bytes": 290,
+   "sha256": "64a5f70508ca9dc0610cd4b098ed646be6664cc072883c1c015b2866f3cca375",
+   "lines": 11
+  },
+  {
+   "path": "kore/__main__.py",
+   "bytes": 83,
+   "sha256": "2eec08b933789c06a921e5cdcc8a33295097fac650216118ff5f96c57750da2e",
+   "lines": 5
+  },
+  {
+   "path": "kore/blind.py",
+   "bytes": 11591,
+   "sha256": "698a25aa3ed4104aba1359c17d9932881a03d32c795261d3c31a1259dc702cf2",
+   "lines": 253
+  },
+  {
+   "path": "kore/cli.py",
+   "bytes": 27826,
+   "sha256": "2e4e3b4392c6b5a941fd8814152a80a8a8cae8a79ca32c1b0ed38ebba430d279",
+   "lines": 533
+  },
+  {
+   "path": "kore/dense.py",
+   "bytes": 7218,
+   "sha256": "96d7d4e7d11b2804f9c2b45f32c1b90c6559daefaa70ac364ddc8207d84b0044",
+   "lines": 156
+  },
+  {
+   "path": "kore/doctor.py",
+   "bytes": 2716,
+   "sha256": "cb973caed8028328f945d60b531dc17203c93900c605c741cb1c8075ddaf96c6",
+   "lines": 57
+  },
+  {
+   "path": "kore/evaluation.py",
+   "bytes": 5746,
+   "sha256": "b09e84b005e687cd2a5c401200125daf97e5d51dfabadf975f08d288c53fa544",
+   "lines": 151
+  },
+  {
+   "path": "kore/generation.py",
+   "bytes": 13905,
+   "sha256": "e8416f577503e2dcb560606161f2456fb2d28138ddfae8c657ba6481d9759e4e",
+   "lines": 284
+  },
+  {
+   "path": "kore/ingest.py",
+   "bytes": 10381,
+   "sha256": "3a0fbf56bf7acd02613f1c69237072747a601e5d61b8ee9238904ed029f64761",
+   "lines": 256
+  },
+  {
+   "path": "kore/io.py",
+   "bytes": 14289,
+   "sha256": "7b558a54001ba8bd2e2431d2649499d88b4a79b8d359450aef4ece99dd008c0a",
+   "lines": 342
+  },
+  {
+   "path": "kore/knowledge_graph.py",
+   "bytes": 2778,
+   "sha256": "373a627b2d3de1cdeca00209b34ca146dd5ef7865793763a8b291b123a9f7bf3",
+   "lines": 76
+  },
+  {
+   "path": "kore/labeling.py",
+   "bytes": 14424,
+   "sha256": "7cc28e98ddba25eb3d329f4de9d93c92bcafb4c6af7739410ce191c26f58eb24",
+   "lines": 296
+  },
+  {
+   "path": "kore/memory.py",
+   "bytes": 1865,
+   "sha256": "7cba66fb816c142a49b7cf220cfff69728e24ae6350448427f821424e9e5252e",
+   "lines": 52
+  },
+  {
+   "path": "kore/pipeline.py",
+   "bytes": 18539,
+   "sha256": "2fa52ac142cc813945004b329004d37837fdfb9d8e16c892b77b4f3e417098d0",
+   "lines": 429
+  },
+  {
+   "path": "kore/retrieval.py",
+   "bytes": 4031,
+   "sha256": "e1e9cae2f44ba448cdb5b1dfad18b196e5a1299fa3c38c560b3210761042d095",
+   "lines": 94
+  },
+  {
+   "path": "kore/retrieval_eval.py",
+   "bytes": 5140,
+   "sha256": "e76d664c1d853367a73d42464baa8630da4164880d6c92e3bbdcf8d5ad799056",
+   "lines": 108
+  },
+  {
+   "path": "kore/schemas.py",
+   "bytes": 2313,
+   "sha256": "a05fe34f14f3d04a24fe1b9a1aa66dbef7c4542138322f4dead15bf9fa6201e0",
+   "lines": 84
+  },
+  {
+   "path": "kore/screen.py",
+   "bytes": 7305,
+   "sha256": "00343e78f266b7b0d6d10a7b29f3e8f89488439d8e5e335bb9969f2b25f72056",
+   "lines": 137
+  },
+  {
+   "path": "kore/selector.py",
+   "bytes": 6083,
+   "sha256": "38010f4ed709c2a00250b17c71793298b8f4b29875cac05f614b0c636be9a71f",
+   "lines": 154
+  },
+  {
+   "path": "kore/splits.py",
+   "bytes": 3451,
+   "sha256": "42584b76f41d84cb623418ff1e09a92edfe4ce3a1729af7899c7e8695a203471",
+   "lines": 86
+  },
+  {
+   "path": "kore/stats.py",
+   "bytes": 9428,
+   "sha256": "27a2f53d05e2d8bc9eeeb158a38db24b42422a343272f68c2584aa10198d7f7c",
+   "lines": 189
+  },
+  {
+   "path": "kore/tokenize.py",
+   "bytes": 3317,
+   "sha256": "e67f40847d53a22fe63907bad1972b11e331fdaf9ea775b8f9102550bf61938c",
+   "lines": 83
+  },
+  {
+   "path": "kore/tuning.py",
+   "bytes": 3231,
+   "sha256": "b93de2142c2587ab1a0fcff29103a14e94bbf635e8e399ad40a1932d71e34ac5",
+   "lines": 82
+  },
+  {
+   "path": "kore_code/brev2/config2.env",
+   "bytes": 713,
+   "sha256": "19caed8601162b9546ef42f65f91563145edafc15f24d53d6aebea02221063dd",
+   "origin": "src/brev2/brev2/config2.env",
+   "origin_sha256": "19caed8601162b9546ef42f65f91563145edafc15f24d53d6aebea02221063dd",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/config7.env",
+   "bytes": 655,
+   "sha256": "6b6457e6675e85e89c180d7de1a8d69212842f5e9e383bf4818d3e5660d951d2",
+   "origin": "src/v7_code/brev2/config7.env",
+   "origin_sha256": "6b6457e6675e85e89c180d7de1a8d69212842f5e9e383bf4818d3e5660d951d2",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/kore_k1b_job.py",
+   "bytes": 245486,
+   "sha256": "2cc23b7ba0200ca6bbcf64945d9e36c8f00573827423332d3dfbcb1076942edd",
+   "lines": 757,
+   "origin": "src/brev2/brev2/remote/kore_k1b_job.py",
+   "origin_sha256": "2cc23b7ba0200ca6bbcf64945d9e36c8f00573827423332d3dfbcb1076942edd",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/kore_k2_job.py",
+   "bytes": 118488,
+   "sha256": "1b923737f674759e13485d580544cdc189cb25034b9ba4ed868c82e9debce434",
+   "lines": 452,
+   "origin": "src/brev2/brev2/remote/kore_k2_job.py",
+   "origin_sha256": "1b923737f674759e13485d580544cdc189cb25034b9ba4ed868c82e9debce434",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/kore_k3_job.py",
+   "bytes": 97478,
+   "sha256": "718ee101a29188175a8672c63563da63ed31a185d8939373a08ae008cb5419d6",
+   "lines": 526,
+   "origin": "src/v7_code/brev2/remote/kore_k3_job.py",
+   "origin_sha256": "718ee101a29188175a8672c63563da63ed31a185d8939373a08ae008cb5419d6",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/kore_k7_job.py",
+   "bytes": 109909,
+   "sha256": "53538a791e1fd603fce0fe1c7f999136b95009af65f2bb7c49b98b92b621e160",
+   "lines": 729,
+   "origin": "src/v7_code/brev2/remote/kore_k7_job.py",
+   "origin_sha256": "53538a791e1fd603fce0fe1c7f999136b95009af65f2bb7c49b98b92b621e160",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/run_job2.sh",
+   "bytes": 2733,
+   "sha256": "bcd7ad5582d2f12834c39e1bb60a55bd8c6e8a9c00db885003247655bf09ace1",
+   "origin": "src/brev2/brev2/remote/run_job2.sh",
+   "origin_sha256": "bcd7ad5582d2f12834c39e1bb60a55bd8c6e8a9c00db885003247655bf09ace1",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/remote/run_job7.sh",
+   "bytes": 3073,
+   "sha256": "eadeec540b812d399170a74e2914f7d7f3699bf825bc6293cb01b40a28051747",
+   "origin": "src/v7_code/brev2/remote/run_job7.sh",
+   "origin_sha256": "eadeec540b812d399170a74e2914f7d7f3699bf825bc6293cb01b40a28051747",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/scripts/kore_brev2.sh",
+   "bytes": 6166,
+   "sha256": "ae1f3793cc91978bfece18826483fe1e1602300c029c20d3fb8dca23d8f994cf",
+   "origin": "src/brev2/brev2/scripts/kore_brev2.sh",
+   "origin_sha256": "ae1f3793cc91978bfece18826483fe1e1602300c029c20d3fb8dca23d8f994cf",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/scripts/kore_brev7.sh",
+   "bytes": 7140,
+   "sha256": "88dc5c97ebb90ccd6db22585873256de44488711ff20b83214bea0232fd52ff3",
+   "origin": "src/v7_code/brev2/scripts/kore_brev7.sh",
+   "origin_sha256": "88dc5c97ebb90ccd6db22585873256de44488711ff20b83214bea0232fd52ff3",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/scripts/verify_k7.py",
+   "bytes": 3692,
+   "sha256": "0236affbe83f4f65a518da338cca45e0bcec456ed8c058b42432172c5e432dce",
+   "lines": 45,
+   "origin": "src/v7_code/brev2/scripts/verify_k7.py",
+   "origin_sha256": "0236affbe83f4f65a518da338cca45e0bcec456ed8c058b42432172c5e432dce",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/brev2/scripts/verify_result.py",
+   "bytes": 5681,
+   "sha256": "2e36aa2ad8c373617fc0509360725e8076058fe177746ef8591c58c76c12324f",
+   "lines": 89,
+   "origin": "src/brev2/brev2/scripts/verify_result.py",
+   "origin_sha256": "2e36aa2ad8c373617fc0509360725e8076058fe177746ef8591c58c76c12324f",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/colab/v6_index_gen_kaggle_cell.py",
+   "bytes": 11112,
+   "sha256": "566734478f03f133f6fd9524aa5ab8a9306abc9c868a496b179a120e98b9339d",
+   "lines": 166,
+   "origin": "src/v7_code/colab/v6_index_gen_kaggle_cell.py",
+   "origin_sha256": "5417a38997d8b037002da192dbde8084b9568b22937e092639891194d06fe823",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'[team-member names]' -> 'ME 를 0, 1, 2'"
+   ]
+  },
+  {
+   "path": "kore_code/colab/v7_train_gen_kaggle_cell.py",
+   "bytes": 12224,
+   "sha256": "a1bdb830085bd12c6797347fff7caa9b28725b85d9dd2395f4ebf97939906c30",
+   "lines": 175,
+   "origin": "src/v7_code/colab/v7_train_gen_kaggle_cell.py",
+   "origin_sha256": "a1bdb830085bd12c6797347fff7caa9b28725b85d9dd2395f4ebf97939906c30",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/early_prototypes/v2_experiment.py",
+   "bytes": 19758,
+   "sha256": "6c786ff41c1ef6343c533fc8667d5f42bcfd1cb0310fdadc9fd1d79292c82a82",
+   "lines": 377,
+   "origin": "src/notebooks/v2_experiment.ipynb",
+   "origin_sha256": "80fe2f076908ffb6733d324ec7cf965169dea2d234082a0e1c67509b69b6b702",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/early_prototypes/v3_experiment.py",
+   "bytes": 57453,
+   "sha256": "9d52b7c6f9379204d9b4ed1f15bb0cbd99c7420185b163321eeba7f10b5d2f39",
+   "lines": 444,
+   "origin": "src/notebooks/v3_experiment.ipynb",
+   "origin_sha256": "dc253166f2dfa76b192efe2e70a6a7c7a1917b06457c1e1dc6fffa61de03be6a",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/early_prototypes/v4_compare.py",
+   "bytes": 65166,
+   "sha256": "7ebb66770a911efc24dd11403884687b057223857971092745849cd0c7825b92",
+   "lines": 537,
+   "origin": "src/notebooks/v4_compare.ipynb",
+   "origin_sha256": "e5175f7e4a3416094cda0494087b37fc5127e1a72997577c8161f781e95e9519",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/early_prototypes/v6_index_questions.py",
+   "bytes": 6461,
+   "sha256": "7c1e069023480ee1dc44e653300a3634d6214598dabb8067d9e6ffbffdc80259",
+   "lines": 96,
+   "origin": "src/notebooks/v6_index_questions.ipynb",
+   "origin_sha256": "8327dc2eddb451b95ea5601c43cb945eb0884810e68b73c741975d2dc452c165",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/human_intake7.py",
+   "bytes": 2028,
+   "sha256": "53212b65802eb9f720ac586563c182a9cb9d550b145162e0f366183421c0ed40",
+   "lines": 29,
+   "origin": "src/v7_code/scripts/human_intake7.py",
+   "origin_sha256": "8d8aa1239d23679b9202140669bcec664078f3e1c0f6b13b9354113886806bf0",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'[team-member names]' -> '<writer1.txt> <writer2.txt> <writer3.txt>'",
+    "'\"/home/claude/work/out/khum.json\"' -> 'os.path.join(os.environ.get(\"KORE_WORK\",\"work\"),\"out\",\"khum.'",
+    "'\"/home/claude/work/secret/koblex_human60.json\"' -> 'os.path.join(os.environ.get(\"KORE_WORK\",\"work\"),\"secret\",\"ko'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/k1_explore.py",
+   "bytes": 4051,
+   "sha256": "cb86b1c362d016ddfacedc841b2f204c7be873e897e67f9674b69a8b4400ad9f",
+   "lines": 49,
+   "origin": "src/brev2/scripts/k1_explore.py",
+   "origin_sha256": "cb86b1c362d016ddfacedc841b2f204c7be873e897e67f9674b69a8b4400ad9f",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/k2_template.py",
+   "bytes": 22875,
+   "sha256": "cae48e28ae959fcad80e548bbead9ee2d57344f17e8ef473b9b46dbfe2ae4602",
+   "lines": 452,
+   "origin": "src/brev2/scripts/k2_template.py",
+   "origin_sha256": "cae48e28ae959fcad80e548bbead9ee2d57344f17e8ef473b9b46dbfe2ae4602",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/k3_explore.py",
+   "bytes": 4116,
+   "sha256": "c6bb8582c6843fc0957d9baf0c4e790564cf8f76e9605d80a87de865ec600f71",
+   "lines": 60,
+   "origin": "src/v7_code/scripts/k3_explore.py",
+   "origin_sha256": "cbbe3f66c33f30da1df0ee3f45d5b4c690835c08742fbaa7390252deb33a80dd",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/work\"' -> 'os.environ.get(\"KORE_WORK\", \"work\")'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/k7_tail.py",
+   "bytes": 20030,
+   "sha256": "6c91dfb7b30422a7ef23428cc26e66cd11016ad543819f879e3e8854b76b4fb4",
+   "lines": 367,
+   "origin": "src/v7_code/scripts/k7_tail.py",
+   "origin_sha256": "6c91dfb7b30422a7ef23428cc26e66cd11016ad543819f879e3e8854b76b4fb4",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/make_k1b.py",
+   "bytes": 5033,
+   "sha256": "8af49b1fd14be50dbe69e8d5447d547aae6f0b4793bdf227f3b5b922bed9efbc",
+   "lines": 87,
+   "origin": "src/brev2/scripts/make_k1b.py",
+   "origin_sha256": "8af49b1fd14be50dbe69e8d5447d547aae6f0b4793bdf227f3b5b922bed9efbc",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/make_k7.py",
+   "bytes": 2473,
+   "sha256": "16f18d133d07dd81f5a6cefa83d6ed945ecbf4142a3f7795b9e14525c0b64fd0",
+   "lines": 24,
+   "origin": "src/v7_code/scripts/make_k7.py",
+   "origin_sha256": "d8e1268102bc1c31d823927b52bdd2a5cc9f180b8478895d22d67333d20b7343",
+   "modified_for_packaging": true,
+   "modifications": [
+    "\"W = '/home/claude/work'\" -> \"import os\\nW = os.environ.get('KORE_PKG', os.path.dirname(os.\"",
+    "\"open(f'{W}/brev2/remote/kore_k7_job.py', 'w', en\" -> \"open(os.environ.get('KORE_K7_OUT', f'{W}/brev2/remote/kore_k\""
+   ]
+  },
+  {
+   "path": "kore_code/scripts/recalc_k1.py",
+   "bytes": 14627,
+   "sha256": "69093c7fe362e21b341fe0edd90ea794760fa0c00af8ce1e7d66c8ab35d41de5",
+   "lines": 265,
+   "origin": "verifywork/recalc_k1.py",
+   "origin_sha256": "69093c7fe362e21b341fe0edd90ea794760fa0c00af8ce1e7d66c8ab35d41de5",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/scripts/recalc_k3.py",
+   "bytes": 5900,
+   "sha256": "72d2a4da81b818b6d52f668678d1f21262c658b1160ccd6438d88a022d2e65de",
+   "lines": 148,
+   "origin": "src/v7_code/verify/recalc_k3.py",
+   "origin_sha256": "677cfec9724641b8deb8666116fd9562e18d25ff33a6270834b6995860b9b08a",
+   "modified_for_packaging": true,
+   "modifications": [
+    "\"'/home/claude/work/real3/result_k3.json'\" -> 'sys.argv[1]'",
+    "\"'/home/claude/work/secret/koblex_rebuilt.json'\" -> \"os.path.join(os.environ.get('KORE_WORK','work'),'secret','ko\"",
+    "\"'/home/claude/work/secret/koblex_split.json'\" -> \"os.path.join(os.environ.get('KORE_WORK','work'),'secret','ko\"",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/score_k1.py",
+   "bytes": 15386,
+   "sha256": "cbfcf5b9911bf2e4f5660140ec7e901527627b7ffa1233f4db72a8258115a8f4",
+   "lines": 295,
+   "origin": "verifywork/score_k1.py",
+   "origin_sha256": "585799ea00a004e010c15872f41216879db4289c29c085f0929840258635546e",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/ext/KoBLEX/experiments/source/stat' -> 'os.path.join(os.environ.get(\"KORE_KOBLEX_SRC\", \"KoBLEX/exper'",
+    "'os.environ.get(\"KORE_WORK\", \"/home/claude/work\")' -> 'os.environ.get(\"KORE_WORK\", \"work\")'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/score_k2.py",
+   "bytes": 5602,
+   "sha256": "53dcd01a8d9adeccf169018476697e5d7fc87db896d57e027e1212b91e19e5b1",
+   "lines": 84,
+   "origin": "src/brev2/scripts/score_k2.py",
+   "origin_sha256": "1d649495e769f95eeb3c1ae751c80c6baac7c11c8d723446a9f421da93fbef30",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/work/v5/dev_final.json\"' -> 'os.path.join(os.environ.get(\"KORE_WORK\", \"work\"), \"v5\", \"dev'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/score_k3.py",
+   "bytes": 8364,
+   "sha256": "82206adcfaabb0dd9a73821f4e40d18e5496cdbd52d262147c09ed2534c016cd",
+   "lines": 115,
+   "origin": "src/v7_code/scripts/score_k3.py",
+   "origin_sha256": "bcdab7eae06e321918e3aec7ddb716da1801de2095cbf6292a09d41eca2e0bac",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/work\"' -> 'os.environ.get(\"KORE_WORK\", \"work\")'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/scripts/score_k7.py",
+   "bytes": 9243,
+   "sha256": "206e8becf3379e1d1661367fcf36683b1a755a297baa92aa82c52c02979f694d",
+   "lines": 102,
+   "origin": "src/v7_code/scripts/score_k7.py",
+   "origin_sha256": "99e13c263bdc78acddf40ed137c21e8ece0680f4202c4a7c4f2c9302d93ca01f",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/work\"' -> 'os.environ.get(\"KORE_WORK\", \"work\")'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/v5/check_result.py",
+   "bytes": 3645,
+   "sha256": "2ac1938f4e95f2e662e193f9826c606e9c1e60c225e9aa9802e85b78574b15f0",
+   "lines": 61,
+   "origin": "src/v5_tools/check_result.py",
+   "origin_sha256": "2ac1938f4e95f2e662e193f9826c606e9c1e60c225e9aa9802e85b78574b15f0",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/v5/prompts/card_prompt.txt",
+   "bytes": 4175,
+   "sha256": "2309c48b52dd5883d55ab4d7e19b7d16d01fe0697c6d5c06abb14a7c437bafb2",
+   "origin": "src/v5_tools/card_prompt.txt",
+   "origin_sha256": "2309c48b52dd5883d55ab4d7e19b7d16d01fe0697c6d5c06abb14a7c437bafb2",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/v5/prompts/lay_prompt.txt",
+   "bytes": 2094,
+   "sha256": "a494fd93a33c9bb2f3bc4f51dbc49a864bda58b8be70f69f27547cf741ed1791",
+   "origin": "src/v5_tools/lay_prompt.txt",
+   "origin_sha256": "a494fd93a33c9bb2f3bc4f51dbc49a864bda58b8be70f69f27547cf741ed1791",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/v5/prompts/verify_prompt.txt",
+   "bytes": 2382,
+   "sha256": "b5ad5ad0bcf350653568f2659b1c895238249a895d62c318495dcebdc44012bf",
+   "origin": "src/v5_tools/verify_prompt.txt",
+   "origin_sha256": "b5ad5ad0bcf350653568f2659b1c895238249a895d62c318495dcebdc44012bf",
+   "modified_for_packaging": false
+  },
+  {
+   "path": "kore_code/v5/v5_corpus_graph.py",
+   "bytes": 4021,
+   "sha256": "3902c44a2b98e337a0ee46d6e7a6668d938afadd02127426a250545fb432d8da",
+   "lines": 69,
+   "origin": "src/v5_tools/v5_corpus_graph.py",
+   "origin_sha256": "4a0260eee89fa7cbe13604a2461558e912404e059e5a1df3bcbd8eb29077aee9",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/ext/KoBLEX/experiments/source/stat' -> 'os.path.join(os.environ.get(\"KORE_KOBLEX_SRC\", \"KoBLEX/exper'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/v5/v5_dev_eval.py",
+   "bytes": 3552,
+   "sha256": "d36f1f08abc3e0755cdd3aedf31b1f07d50f556f8b899da3cfbd1dbc42c0aa99",
+   "lines": 57,
+   "origin": "src/v5_tools/v5_dev_eval.py",
+   "origin_sha256": "75d63444ea3c3b7249a0e1e0d431107048fb11f1cb3247675860e93c6131df4d",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/ext/KoBLEX/experiments/source/stat' -> 'os.path.join(os.environ.get(\"KORE_KOBLEX_SRC\", \"KoBLEX/exper'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/v5/v5_dev_seeds.py",
+   "bytes": 3227,
+   "sha256": "d2f7233b9aa0decfadfc9254252dd7d42a93357c6085564837aba1c14533eb58",
+   "lines": 59,
+   "origin": "src/v5_tools/v5_dev_seeds.py",
+   "origin_sha256": "6b6f406205116fe32e0ea5bb4524d1ea528b80ce32dd543004e391f1ae99ae49",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'\"/home/claude/ext/KoBLEX/experiments/source/stat' -> 'os.path.join(os.environ.get(\"KORE_KOBLEX_SRC\", \"KoBLEX/exper'",
+    "added 'import os'"
+   ]
+  },
+  {
+   "path": "kore_code/verification/rebuild_gold.py",
+   "bytes": 3133,
+   "sha256": "555a2b1bd6b3c90b9b4defbcf96042769b38f918f639884bf209700121a737b7",
+   "lines": 55,
+   "origin": "verifywork/rebuild_gold.py",
+   "origin_sha256": "4f09b1b33bd07bc1543d9e80013eccd795221a0acb9a05124cbc5dbf78d30192",
+   "modified_for_packaging": true,
+   "modifications": [
+    "'KB = \"/home/claude/ext/KoBLEX/experiments/source' -> 'import os\\nKB = os.environ.get(\"KORE_KOBLEX_SRC\", \"KoBLEX/exp'"
+   ]
+  },
+  {
+   "path": "logs/CHANGELOG_stage1_brev2.md",
+   "bytes": 1465,
+   "sha256": "d8277fa20e20ddf67207853a44d94cab8e99e024f125aaeed45baf86ad7fc8a0"
+  },
+  {
+   "path": "logs/raw_stage1/run.log",
+   "bytes": 30925,
+   "sha256": "d81dc392a9f2b946bb5735905ddece36b16c5cf47b8f2cd9ce5847fb8fd0639e"
+  },
+  {
+   "path": "logs/raw_stage1/score_out.txt",
+   "bytes": 6184,
+   "sha256": "52a2e27a219c95a2ba8ae9e4b3d4e7b8ce35df4cf50eb8eeba99528f8e572ba7"
+  },
+  {
+   "path": "logs/raw_stage1b2/run2.log",
+   "bytes": 20350,
+   "sha256": "dc1e8161fa3847608c20b60aa351c1258cc51d5ecb241436dd2528ae36224adf"
+  },
+  {
+   "path": "logs/raw_stage1b2/score_out.txt",
+   "bytes": 10525,
+   "sha256": "9e0a829dc689f9c15ba46c255fb98a41a798e29f6f946039126d3850881f5e4b"
+  },
+  {
+   "path": "logs/raw_stage3/run3.log",
+   "bytes": 16555,
+   "sha256": "cd74c7918c2085f6b67d335ee4032dd2863344b791944fe9b340e473b3dca514"
+  },
+  {
+   "path": "logs/raw_stage3/score_out.txt",
+   "bytes": 7759,
+   "sha256": "74170e175b0ae6eb03cdda5fc961a07b9dbd8bc75938d8e815bf2db88fd2e117"
+  },
+  {
+   "path": "pyproject.toml",
+   "bytes": 526,
+   "sha256": "bad8d24351e9cf69a0439480ea6cef19c774078402cd411c9cb784292c4f816c"
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 823,
+   "sha256": "18fb3508488e5741a70fd1cda412832cf6d8942ef31428230ba901907e5e4177"
+  }
+ ],
+ "note": "origin = archive path the file was recovered from (relative to the packaging workspace); origin_sha256 = hash of that original; modified_for_packaging=true means only hard-coded paths/names were replaced (environment variables, generic placeholders for team-member names) and 'import os' added where needed. kore/, configs/ (except experiment_constants.json) and pyproject.toml come unmodified from the GitHub repo at commit 3979384."
+}
