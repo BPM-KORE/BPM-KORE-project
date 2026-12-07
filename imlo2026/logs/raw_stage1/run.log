@@ -1,0 +1,295 @@
+== 2026-11-19T15:22:49+00:00 시작
+name, memory.total [MiB]
+NVIDIA L4, 23034 MiB
+/dev/root       125G  7.2G  118G   6% /
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/ubuntu/kore_venv/bin/python3
+
+python: /home/ubuntu/kore_venv/bin/python, KORE_RUN_8B=1
+[      0s] PyTorch 설치 중
+[    165s] 남은 디스크 117GB
+[    168s] KoBLEX 내려받는 중
+[    174s] 문서 209564개, 질문 {'kexp': 226, 'klay': 226}, GPU NVIDIA L4, 저장 /home/ubuntu/kore_v5_step1
+[    233s] A_bm25 ok 59s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   1%|▏         | 5/391 [00:00<00:22, 17.38it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 1041.35it/s]
+[    274s] 문서 임베딩 bge 8192/209564
+[    328s] 문서 임베딩 bge 40960/209564
+[    384s] 문서 임베딩 bge 73728/209564
+[    442s] 문서 임베딩 bge 106496/209564
+[    499s] 문서 임베딩 bge 139264/209564
+[    556s] 문서 임베딩 bge 172032/209564
+[    614s] 문서 임베딩 bge 204800/209564
+[    621s] 문서 임베딩 bge 209564/209564
+/home/ubuntu/kore_job/kore_k1_job.py:355: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  Mt = torch.from_numpy(np.ascontiguousarray(M)).to(DEV_)
+[    625s] B_bge ok 392s
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:02<00:04,  2.13s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:48<00:28, 28.41s/it]Fetching 3 files: 100%|██████████| 3/3 [00:48<00:00, 16.31s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 189/398 [00:00<00:00, 1803.45it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2211.93it/s]
+Traceback (most recent call last):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 137, in stage
+    fn()
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 444, in stage_c
+    for (s, qid, _), txt in zip(part, generate([p for *_, p in part], caps[kind])):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 420, in generate
+    enc = tok([chat(p) for p in prompts[st:st + bs]], return_tensors="pt", padding=True, add_special_tokens=False).to(DEV_)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 420, in <listcomp>
+    enc = tok([chat(p) for p in prompts[st:st + bs]], return_tensors="pt", padding=True, add_special_tokens=False).to(DEV_)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 413, in chat
+    return GEN["tok"].apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3145, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 623, in render_jinja_template
+    compiled_template = _compile_jinja_template(chat_template)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 530, in _compile_jinja_template
+    return _cached_compile_jinja_template(chat_template)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 583, in _cached_compile_jinja_template
+    raise ImportError(
+ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.
+[    685s] C_rewrite fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:33<00:33, 33.73s/it]Fetching 2 files: 100%|██████████| 2/2 [00:46<00:00, 21.57s/it]Fetching 2 files: 100%|██████████| 2/2 [00:46<00:00, 23.39s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  60%|██████    | 240/398 [00:00<00:00, 2322.76it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1929.05it/s]
+[    975s] 문서 임베딩 qemb 8192/209564
+[   1829s] 문서 임베딩 qemb 40960/209564
+[   2690s] 문서 임베딩 qemb 73728/209564
+[   3565s] 문서 임베딩 qemb 106496/209564
+[   4409s] 문서 임베딩 qemb 139264/209564
+[   5270s] 문서 임베딩 qemb 172032/209564
+[   6145s] 문서 임베딩 qemb 204800/209564
+[   6259s] 문서 임베딩 qemb 209564/209564
+[W1119 17:07:46.802887149 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1073741824 bytes (free: 204603392, total: 23659151360).
+[   6286s] D_qwen_embed4b ok 5601s
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:00<00:16, 23.25it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 960.16it/s]
+[   6319s] bge 재순위 klay 50/226
+[   6332s] bge 재순위 klay 100/226
+[   6345s] bge 재순위 klay 150/226
+[   6359s] bge 재순위 klay 200/226
+[   6367s] E_bge_rerank ok 80s
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:46<00:46, 46.14s/it]Fetching 2 files: 100%|██████████| 2/2 [00:46<00:00, 19.50s/it]Fetching 2 files: 100%|██████████| 2/2 [00:46<00:00, 23.50s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 170/398 [00:00<00:00, 1629.97it/s]Loading weights:  84%|████████▎ | 333/398 [00:00<00:00, 1297.39it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1473.97it/s]
+[W1119 17:10:25.334506540 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5781848064 bytes (free: 2089943040, total: 23659151360).
+[W1119 17:10:27.331300198 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5781848064 bytes (free: 2243035136, total: 23659151360).
+Traceback (most recent call last):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 137, in stage
+    fn()
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 540, in stage_f
+    qwen_rerank(QRR_MODEL, "qrr", lambda s: ("qemb20",) if s in EXP_SETS else ("qemb20", "triple", "hybrid", "cand4", "cand3"))
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 530, in qwen_rerank
+    for i, v in zip(part, score(q, part)):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 516, in score
+    lg = model(**batch).logits[:, -1, :].float()
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 482, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.38 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.09 GiB is free. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Of the allocated memory 17.81 GiB is allocated by PyTorch, and 1.90 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[   6446s] F_qwen_rerank4b fail OutOfMemoryError: CUDA out of memory. Tried to allocate 5.38 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.09 GiB is free. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Of the alloca
+[   6447s] G_llm_judge ok 0s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 287/310 [00:00<00:00, 2868.43it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 2983.98it/s]
+[   6515s] 문서 임베딩 qemb06 8192/209564
+[   6731s] 문서 임베딩 qemb06 40960/209564
+[   6948s] 문서 임베딩 qemb06 73728/209564
+[   7169s] 문서 임베딩 qemb06 106496/209564
+[   7382s] 문서 임베딩 qemb06 139264/209564
+[   7599s] 문서 임베딩 qemb06 172032/209564
+[   7820s] 문서 임베딩 qemb06 204800/209564
+[   7848s] 문서 임베딩 qemb06 209564/209564
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3668.17it/s]
+[   7889s] qrr06 kexp 25/226
+[W1119 17:34:50.803090320 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6654263296 bytes (free: 6456213504, total: 23659151360).
+[   7914s] qrr06 kexp 50/226
+[   7933s] qrr06 kexp 75/226
+[   7953s] qrr06 kexp 100/226
+[   7972s] qrr06 kexp 125/226
+[   7989s] qrr06 kexp 150/226
+[W1119 17:36:25.160313051 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 7077888000 bytes (free: 5220990976, total: 23659151360).
+[   8007s] qrr06 kexp 175/226
+[   8027s] qrr06 kexp 200/226
+[   8044s] qrr06 kexp 225/226
+[   8061s] qrr06 klay 25/226
+[   8080s] qrr06 klay 50/226
+[   8097s] qrr06 klay 75/226
+[   8115s] qrr06 klay 100/226
+[   8133s] qrr06 klay 125/226
+[   8150s] qrr06 klay 150/226
+[   8165s] qrr06 klay 175/226
+[   8187s] qrr06 klay 200/226
+[   8203s] qrr06 klay 225/226
+[   8204s] I_lite06 ok 1757s
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:09<00:27,  9.15s/it]Fetching 4 files:  50%|█████     | 2/4 [01:09<01:18, 39.38s/it]Fetching 4 files:  75%|███████▌  | 3/4 [01:10<00:21, 21.71s/it]Fetching 4 files: 100%|██████████| 4/4 [01:26<00:00, 19.53s/it]Fetching 4 files: 100%|██████████| 4/4 [01:26<00:00, 21.64s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 144/398 [00:00<00:00, 1385.23it/s]Loading weights:  71%|███████   | 283/398 [00:00<00:00, 939.06it/s] Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1045.88it/s]
+[   8695s] 문서 임베딩 qemb8 8192/209564
+[  10021s] 문서 임베딩 qemb8 40960/209564
+[  11360s] 문서 임베딩 qemb8 73728/209564
+[  12720s] 문서 임베딩 qemb8 106496/209564
+[  14031s] 문서 임베딩 qemb8 139264/209564
+[  15368s] 문서 임베딩 qemb8 172032/209564
+[  16724s] 문서 임베딩 qemb8 204800/209564
+[  16900s] 문서 임베딩 qemb8 209564/209564
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:22<01:30, 22.54s/it]Fetching 5 files:  40%|████      | 2/5 [01:10<01:52, 37.58s/it]Fetching 5 files:  60%|██████    | 3/5 [01:25<00:54, 27.23s/it]Fetching 5 files:  80%|████████  | 4/5 [01:27<00:17, 17.43s/it]Fetching 5 files: 100%|██████████| 5/5 [01:33<00:00, 13.15s/it]Fetching 5 files: 100%|██████████| 5/5 [01:33<00:00, 18.71s/it]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 146/399 [00:00<00:00, 1457.25it/s]Loading weights:  73%|███████▎  | 292/399 [00:00<00:00, 1153.51it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1237.05it/s]
+[W1119 20:09:20.790768780 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3154116608 bytes (free: 1058144256, total: 23659151360).
+[  17195s] qrr8 kexp 25/226
+[W1119 20:10:11.088685753 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3592421376 bytes (free: 823263232, total: 23659151360).
+[  17306s] qrr8 kexp 50/226
+[  17398s] qrr8 kexp 75/226
+[  17494s] qrr8 kexp 100/226
+[  17582s] qrr8 kexp 125/226
+[  17669s] qrr8 kexp 150/226
+[  17766s] qrr8 kexp 175/226
+[  17855s] qrr8 kexp 200/226
+[  17943s] qrr8 kexp 225/226
+[  18052s] qrr8 klay 25/226
+[  18176s] qrr8 klay 50/226
+[  18304s] qrr8 klay 75/226
+[  18443s] qrr8 klay 100/226
+[  18568s] qrr8 klay 125/226
+[  18683s] qrr8 klay 150/226
+[  18815s] qrr8 klay 175/226
+[  18944s] qrr8 klay 200/226
+[  19068s] qrr8 klay 225/226
+[  19073s] H_qwen8b ok 10868s
+[  19074s] 속도 bm25_search: {'ms_median': 2.0, 'ms_mean': 2.0, 'n': 40, 'vram_gb': 0.01}
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   1%|          | 3/391 [00:00<00:50,  7.73it/s]Loading weights:   1%|▏         | 5/391 [00:12<18:48,  2.92s/it]Loading weights: 100%|██████████| 391/391 [00:12<00:00, 32.22it/s]
+[  19094s] 속도 embed_search_bge: {'ms_median': 18.7, 'ms_mean': 18.9, 'n': 40, 'vram_gb': 1.58}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 88/310 [00:00<00:00, 809.98it/s]Loading weights:  55%|█████▍    | 170/310 [00:00<00:00, 808.27it/s]Loading weights:  81%|████████  | 251/310 [00:00<00:00, 748.41it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 800.21it/s]
+[  19106s] 속도 embed_search_qemb06: {'ms_median': 45.6, 'ms_mean': 46.5, 'n': 40, 'vram_gb': 1.65}
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 226.55it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 79/398 [00:00<00:00, 775.31it/s]Loading weights:  39%|███▉      | 157/398 [00:00<00:00, 728.03it/s]Loading weights:  59%|█████▉    | 234/398 [00:00<00:00, 714.08it/s]Loading weights:  78%|███████▊  | 311/398 [00:00<00:00, 734.43it/s]Loading weights:  98%|█████████▊| 390/398 [00:00<00:00, 748.44it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 754.68it/s]
+[  19162s] 속도 embed_search_qemb4: {'ms_median': 59.6, 'ms_mean': 60.4, 'n': 40, 'vram_gb': 9.21}
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 235.88it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 209/398 [00:00<00:00, 2089.38it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1199.61it/s]
+[  19262s] 속도 embed_search_qemb8: {'ms_median': 86.5, 'ms_mean': 86.4, 'n': 40, 'vram_gb': 16.9}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  21%|██▏       | 85/398 [00:00<00:00, 833.48it/s]Loading weights:  42%|████▏     | 169/398 [00:00<00:00, 777.21it/s]Loading weights:  62%|██████▏   | 247/398 [00:00<00:00, 754.07it/s]Loading weights:  82%|████████▏ | 327/398 [00:00<00:00, 768.93it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 794.25it/s]
+Traceback (most recent call last):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 137, in stage
+    fn()
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 641, in stage_j
+    bench("gen_rewrite", gload, ground, lambda o: None)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 603, in bench
+    run(obj, *qs[0])                      # 한 번 데우기
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 640, in ground
+    generate([GROUND_PROMPT.format(n=len(top), q=q, docs=docs)], REWRITE_CAP, bs=1)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 420, in generate
+    enc = tok([chat(p) for p in prompts[st:st + bs]], return_tensors="pt", padding=True, add_special_tokens=False).to(DEV_)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 420, in <listcomp>
+    enc = tok([chat(p) for p in prompts[st:st + bs]], return_tensors="pt", padding=True, add_special_tokens=False).to(DEV_)
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 413, in chat
+    return GEN["tok"].apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3145, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 623, in render_jinja_template
+    compiled_template = _compile_jinja_template(chat_template)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 530, in _compile_jinja_template
+    return _cached_compile_jinja_template(chat_template)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 583, in _cached_compile_jinja_template
+    raise ImportError(
+ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.
+[  19307s] J_speed fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.
+[  19308s] 단계: {"A_bm25": "ok 59s", "B_bge": "ok 392s", "C_rewrite": "fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.", "D_qwen_embed4b": "ok 5601s", "E_bge_rerank": "ok 80s", "F_qwen_rerank4b": "fail OutOfMemoryError: CUDA out of memory. Tried to allocate 5.38 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.09 GiB is free. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Of the alloca", "G_llm_judge": "ok 0s", "I_lite06": "ok 1757s", "H_qwen8b": "ok 10868s", "J_speed": "fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3."}
+[  19308s] 끝. 이 파일을 내려받아 올려 줘: /home/ubuntu/kore_v5_step1/result.json  (2.6MB)
+[  19308s] 실패한 단계가 있다. 위 오류를 그대로 복사해 주거나, 같은 셀을 한 번 더 실행해 본다.
+== 2026-11-19T20:44:52+00:00 끝, 종료 코드 0
+== 2026-11-20T00:22:05+00:00 시작
+name, memory.total [MiB]
+NVIDIA L4, 23034 MiB
+/dev/root       125G   80G   46G  64% /
+python: /home/ubuntu/kore_venv/bin/python, KORE_RUN_8B=1
+[      5s] 남은 디스크 48GB
+경고: 디스크가 60GB보다 적다. 모델을 받다가 멈출 수 있다(100GB 이상 권장).
+[      7s] 이전 결과를 읽었다. 이어서 한다: {'A_bm25': 'ok 59s', 'B_bge': 'ok 392s', 'C_rewrite': 'fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.', 'D_qwen_embed4b': 'ok 5601s', 'E_bge_rerank': 'ok 80s', 'F_qwen_rerank4b': 'fail OutOfMemoryError: CUDA out of memory. Tried to allocate 5.38 GiB. GPU 0 has a total capacity of 22.03 GiB of which 2.09 GiB is free. Including non-PyTorch memory, this process has 19.94 GiB memory in use. Of the alloca', 'G_llm_judge': 'ok 0s', 'I_lite06': 'ok 1757s', 'H_qwen8b': 'ok 10868s', 'J_speed': 'fail ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.'}
+[      9s] 문서 209564개, 질문 {'kexp': 226, 'klay': 226}, GPU NVIDIA L4, 저장 /home/ubuntu/kore_v5_step1
+[      9s] A_bm25 이미 끝남
+[      9s] B_bge 이미 끝남
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 66/398 [00:00<00:00, 647.51it/s]Loading weights:  33%|███▎      | 131/398 [00:00<00:00, 559.72it/s]Loading weights:  48%|████▊     | 193/398 [00:00<00:00, 583.46it/s]Loading weights:  65%|██████▌   | 259/398 [00:00<00:00, 600.26it/s]Loading weights:  84%|████████▎ | 333/398 [00:00<00:00, 648.05it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 627.00it/s]
+[    165s] 다시 쓰기 ground 64/226
+[    282s] 다시 쓰기 ground 128/226
+[    388s] 다시 쓰기 ground 192/226
+[    441s] 다시 쓰기 ground 226/226
+[    477s] 다시 쓰기 hyde 64/226
+[    516s] 다시 쓰기 hyde 128/226
+[    554s] 다시 쓰기 hyde 192/226
+[    580s] 다시 쓰기 hyde 226/226
+[    613s] 다시 쓰기 multi 64/226
+[    649s] 다시 쓰기 multi 128/226
+[    684s] 다시 쓰기 multi 192/226
+[    708s] 다시 쓰기 multi 226/226
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:   1%|          | 3/391 [00:00<00:48,  8.04it/s]Loading weights:   1%|▏         | 5/391 [00:12<18:46,  2.92s/it]Loading weights: 100%|██████████| 391/391 [00:12<00:00, 32.32it/s]
+/home/ubuntu/kore_job/kore_k1_job.py:355: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  Mt = torch.from_numpy(np.ascontiguousarray(M)).to(DEV_)
+[    789s] C_rewrite ok 780s
+[    790s] D_qwen_embed4b 이미 끝남
+[    790s] E_bge_rerank 이미 끝남
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 65/398 [00:00<00:00, 637.75it/s]Loading weights:  33%|███▎      | 131/398 [00:00<00:00, 650.29it/s]Loading weights:  49%|████▉     | 197/398 [00:00<00:00, 639.64it/s]Loading weights:  67%|██████▋   | 268/398 [00:00<00:00, 660.86it/s]Loading weights:  85%|████████▌ | 339/398 [00:00<00:00, 677.87it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 673.38it/s]
+[W1120 00:36:59.103673725 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6306136064 bytes (free: 3901882368, total: 23659151360).
+[    912s] qrr kexp 25/226
+[W1120 00:37:48.852937033 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 7184842752 bytes (free: 4514250752, total: 23659151360).
+[W1120 00:37:51.547393034 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 7184842752 bytes (free: 4715577344, total: 23659151360).
+Traceback (most recent call last):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 137, in stage
+    fn()
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 540, in stage_f
+    qwen_rerank(QRR_MODEL, "qrr", lambda s: ("qemb20",) if s in EXP_SETS else ("qemb20", "triple", "hybrid", "cand4", "cand3"))
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 530, in qwen_rerank
+    for i, v in zip(part, score(q, part)):
+  File "/home/ubuntu/kore_job/kore_k1_job.py", line 516, in score
+    lg = model(**batch).logits[:, -1, :].float()
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 482, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/kore_venv/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.69 GiB. GPU 0 has a total capacity of 22.03 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 17.63 GiB memory in use. Of the allocated memory 10.92 GiB is allocated by PyTorch, and 6.48 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[    945s] F_qwen_rerank4b fail OutOfMemoryError: CUDA out of memory. Tried to allocate 6.69 GiB. GPU 0 has a total capacity of 22.03 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 17.63 GiB memory in use. Of the alloca
+[    945s] G_llm_judge 이미 끝남
+[    945s] I_lite06 이미 끝남
+[    945s] H_qwen8b 이미 끝남
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  40%|████      | 160/398 [00:00<00:00, 1498.10it/s]Loading weights:  78%|███████▊  | 310/398 [00:00<00:00, 1002.16it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1009.43it/s]
+[   1105s] 속도 gen_rewrite: {'ms_median': 2645.4, 'ms_mean': 2751.2, 'n': 40, 'vram_gb': 8.45}
+[   1360s] 속도 gen_hyde: {'ms_median': 6225.6, 'ms_mean': 6205.8, 'n': 40, 'vram_gb': 8.16}
+[   1590s] 속도 gen_multi: {'ms_median': 5987.8, 'ms_mean': 5581.6, 'n': 40, 'vram_gb': 8.15}
+[   1696s] 속도 judge_20docs: {'ms_median': 2474.7, 'ms_mean': 2573.0, 'n': 40, 'vram_gb': 13.68}
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/393 [00:00<00:31, 12.40it/s]Loading weights:   2%|▏         | 9/393 [00:12<11:07,  1.74s/it]Loading weights: 100%|██████████| 393/393 [00:12<00:00, 32.25it/s]
+[   1718s] 속도 ce_20docs: {'ms_median': 125.7, 'ms_mean': 133.0, 'n': 40, 'vram_gb': 1.38}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  20%|██        | 62/310 [00:00<00:00, 616.95it/s]Loading weights:  43%|████▎     | 133/310 [00:00<00:00, 658.38it/s]Loading weights:  67%|██████▋   | 208/310 [00:00<00:00, 698.32it/s]Loading weights:  90%|████████▉ | 278/310 [00:00<00:00, 675.20it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 702.03it/s]
+[   1757s] 속도 qrr06_20docs: {'ms_median': 675.3, 'ms_mean': 694.8, 'n': 40, 'vram_gb': 9.13}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 93/398 [00:00<00:00, 891.38it/s]Loading weights:  46%|████▌     | 183/398 [00:00<00:00, 853.89it/s]Loading weights:  68%|██████▊   | 269/398 [00:00<00:00, 789.08it/s]Loading weights:  88%|████████▊ | 349/398 [00:00<00:00, 774.83it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 808.31it/s]
+[W1120 00:53:56.890154788 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5723127808 bytes (free: 4501667840, total: 23659151360).
+[   1914s] 속도 qrr4_20docs: {'ms_median': 2663.2, 'ms_mean': 2721.3, 'n': 40, 'vram_gb': 16.71}
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 232.69it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 73/399 [00:00<00:00, 669.51it/s]Loading weights:  35%|███▌      | 140/399 [00:00<00:00, 652.90it/s]Loading weights:  53%|█████▎    | 210/399 [00:00<00:00, 661.67it/s]Loading weights:  72%|███████▏  | 289/399 [00:00<00:00, 701.55it/s]Loading weights:  90%|█████████ | 360/399 [00:00<00:00, 687.27it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 706.61it/s]
+[W1120 00:57:58.871537265 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2862612480 bytes (free: 1328676864, total: 23659151360).
+[   2156s] 속도 qrr8_20docs: {'ms_median': 3566.0, 'ms_mean': 3607.8, 'n': 40, 'vram_gb': 20.71}
+[   2156s] J_speed ok 1210s
+[   2157s] 단계: {"A_bm25": "ok 59s", "B_bge": "ok 392s", "C_rewrite": "ok 780s", "D_qwen_embed4b": "ok 5601s", "E_bge_rerank": "ok 80s", "F_qwen_rerank4b": "fail OutOfMemoryError: CUDA out of memory. Tried to allocate 6.69 GiB. GPU 0 has a total capacity of 22.03 GiB of which 4.39 GiB is free. Including non-PyTorch memory, this process has 17.63 GiB memory in use. Of the alloca", "G_llm_judge": "ok 0s", "I_lite06": "ok 1757s", "H_qwen8b": "ok 10868s", "J_speed": "ok 1210s"}
+[   2157s] 끝. 이 파일을 내려받아 올려 줘: /home/ubuntu/kore_v5_step1/result.json  (4.6MB)
+[   2157s] 실패한 단계가 있다. 위 오류를 그대로 복사해 주거나, 같은 셀을 한 번 더 실행해 본다.
+== 2026-11-20T00:58:06+00:00 끝, 종료 코드 0
