@@ -41,8 +41,10 @@ adoption thresholds +0.015 (paths without generation) and +0.03 (paths with gene
 
 ## 3. Known gaps and limits
 
-* **Missing code:** the scoring/analysis code for the 120 human-authored queries (including the v7 human-query scorer), the analyses behind report Sections 5 (leakage audit), 6 (depth-controlled comparison, error breakdown), 7 (abstention, miss rates) and the timing/cost tables, and the split-generation script. Mentions of these in the report cannot be tied to code in this package.
-* **Missing results:** `result_k7.json`, the LoRA adapter, training logs and loss curves. The report's v7 numbers (0.761 dev, 0.771 test, 0.518/0.452 human) are UNVERIFIED here.
+* **Code present but not re-run:** the human-query scorers and error analyses (`scoring/score_k7h.py`, `k7h_extra.py`, `analysis/`) need the private answer key and `result_k7h.json`; they are included as the team wrote them (paths and names only changed). Which script produces which report table is not documented by the team, so no one-to-one mapping is claimed.
+* **Missing code:** the split-generation script and anything behind the timing/cost tables and the leakage audit. Mentions of these in the report cannot be tied to code in this package.
+* **Verified:** the report's v7 synthetic numbers (0.761 dev, threshold 0.738, 0.771 test, +0.034 [−0.012, +0.083]) reproduce from `logs/raw_stage7/result_k7.json` with `score_k7.py` (2026-12-08).
+* **Missing results:** the LoRA adapter, per-step training logs and loss curves (only four 250-step means are recorded), `result_k7h.json`, and the human-query answer key. The human-query numbers (0.518/0.452) are UNVERIFIED here.
 * **Library versions** of the real runs are not recorded in the logs.
 * **Stochasticity:** LoRA training was single-seed (`20261122`) with a wall-clock budget (100 min), so the number of optimizer steps depends on hardware speed; bit-identical retraining should not be expected.
 * **Language:** comments, log messages and prompts inside the code are Korean (the data are Korean statutes and queries).

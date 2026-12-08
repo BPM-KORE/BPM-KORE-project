@@ -1,6 +1,6 @@
 # Manifest
 
-Built 2026-12-08. 80 files, 53 Python files (1041 KiB of Python).
+Built 2026-12-08. 97 files, 68 Python files (1388 KiB of Python).
 
 `manifest.json` has the SHA-256 of every file. Files recovered from the team's archives list their origin and the hash of the original; `modified_for_packaging` files differ from the original only in the edits listed below (hard-coded absolute paths replaced by environment variables; team-member names in comments replaced by placeholders; `import os` added where needed).
 
@@ -51,6 +51,13 @@ Built 2026-12-08. 80 files, 53 Python files (1041 KiB of Python).
 | `kore/stats.py` | 189 |  |
 | `kore/tokenize.py` | 83 |  |
 | `kore/tuning.py` | 82 |  |
+| `kore_code/analysis/analyze.py` | 102 |  |
+| `kore_code/analysis/kappa.py` | 18 |  |
+| `kore_code/analysis/materials.py` | 87 |  |
+| `kore_code/analysis/parser_vs_8b.py` | 27 |  |
+| `kore_code/analysis/r4.py` | 95 |  |
+| `kore_code/analysis/r5.py` | 79 |  |
+| `kore_code/brev1/remote/kore_k1_job.py` | 721 |  |
 | `kore_code/brev2/remote/kore_k1b_job.py` | 757 | stage 1 job |
 | `kore_code/brev2/remote/kore_k2_job.py` | 452 | stage 2 job |
 | `kore_code/brev2/remote/kore_k3_job.py` | 526 | stage 3 job |
@@ -59,10 +66,18 @@ Built 2026-12-08. 80 files, 53 Python files (1041 KiB of Python).
 | `kore_code/brev2/scripts/verify_result.py` | 89 |  |
 | `kore_code/colab/v6_index_gen_kaggle_cell.py` | 166 |  |
 | `kore_code/colab/v7_train_gen_kaggle_cell.py` | 175 |  |
+| `kore_code/data_prep/human_intake120.py` | 33 |  |
+| `kore_code/data_prep/human_intake120k.py` | 38 |  |
+| `kore_code/data_prep/make_human120.py` | 46 |  |
 | `kore_code/early_prototypes/v2_experiment.py` | 377 |  |
 | `kore_code/early_prototypes/v3_experiment.py` | 444 |  |
 | `kore_code/early_prototypes/v4_compare.py` | 537 |  |
 | `kore_code/early_prototypes/v6_index_questions.py` | 96 |  |
+| `kore_code/question_generation/check_easy.py` | 19 |  |
+| `kore_code/question_generation/easy120.py` | 123 |  |
+| `kore_code/scoring/k7_extra.py` | 122 |  |
+| `kore_code/scoring/k7h_extra.py` | 73 |  |
+| `kore_code/scoring/score_k7h.py` | 102 |  |
 | `kore_code/scripts/human_intake7.py` | 29 | human-query intake |
 | `kore_code/scripts/k1_explore.py` | 49 | exploratory analysis |
 | `kore_code/scripts/k2_template.py` | 452 | k2 job template |

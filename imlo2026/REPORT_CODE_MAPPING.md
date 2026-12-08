@@ -28,9 +28,9 @@ Status: **CONFIRMED** (recomputed or read directly from code/records in this pac
 | Baseline = Qwen3-Embedding-8B (top 100) + Qwen3-Reranker-8B | `QEMB8, QRR8` and `DEPTH = 100` in `kore_k3_job.py`/`kore_k7_job.py` | CONFIRMED |
 | Reranker prompt/instruction | `TASK_A = "Given a web search query, retrieve relevant passages that answer the query"`, document text cut at 1,500 characters (`RERANK_CHARS`) | CONFIRMED |
 | LoRA on Qwen3-Reranker-8B | `LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=q/k/v/o_proj)`, lr 1e-4, warmup 30, maxlen 768, seed 20261122, `TRAIN_SEC=6000` (100 min) | CONFIRMED (hyper-parameters as written in code) |
-| Shuffled 14,096 synthetic query–article pairs, seed 20261122 | the Kaggle cell builds 11,000 long texts (8,000 one-statute + 3,000 two-statute) and the v6 index cell builds per-statute short questions; how these sum to 14,096 is not in any file | UNVERIFIED |
-| Trained on 3,220 pairs (23%), loss 0.86 → 0.20–0.25 | training state/log files not available | UNVERIFIED |
-| v7 = trained reranker applied to top-50 candidates | `kore_k7_job.py` has stages T4 (top-100) and T5 (rest); `SUB_DEPTH = 50`; selection logic in `score_k7.py` | CONSISTENT (v7 numbers unverified) |
+| Shuffled 14,096 synthetic query–article pairs, seed 20261122 | `train.counts` in the recorded `result_k7.json` (`logs/raw_stage7/`): 7,909 long single + 2,663 long pair + 3,524 short = 14,096 (`kaggle_raw` = 11,000 texts, of which 10,572 are in the long pool). The number is recorded by the job, not re-derived here | CONFIRMED (recorded in result file) |
+| Trained on 3,220 pairs (23%), loss 0.86 → 0.20–0.25 | `result_k7.json`: `queries_seen` = 3,220 (22.8% of 14,096), `train_seconds` 6,005; loss recorded only as four 250-step means 0.358, 0.2505, 0.233, 0.2344. The value 0.86 (and any first-step loss) is **not** in the file; the 0.20–0.25 range is only roughly consistent (0.233–0.2505) | CONFIRMED (3,220) / UNVERIFIED (0.86) |
+| v7 = trained reranker applied to top-50 candidates | `kore_k7_job.py` has stages T4 (top-100) and T5 (rest); `SUB_DEPTH = 50`; selection logic in `score_k7.py` | CONSISTENT |
 | Candidate paths (sub, rw, hop2, idx, nbr, follow, q4) | `TAKE = {q:100, q4:50, sub:30, rw:30, hop2:30, idx:60}` and path code in the k3 job | CONFIRMED |
 | Generator = Qwen3-4B-Instruct-2507 (pinned revision) | `GEN_MODEL, GEN_REV` in the jobs | CONFIRMED |
 
@@ -56,9 +56,9 @@ Status: **CONFIRMED** (recomputed or read directly from code/records in this pac
 
 | Report statement | Status |
 |---|---|
-| v7 dev 0.761 (threshold 0.738); synthetic test 0.771 (+0.034 [−0.012, +0.083]); MRR, Hit@10, nDCG@10 numbers | UNVERIFIED: no `result_k7.json` |
-| Human-authored: 0.518 vs 0.452 (+0.065, CI [+0.028, +0.109], 14 up / 2 down / 68 tied), Bonferroni, cluster, exclusions | UNVERIFIED: scorer and query data not in package |
-| LLM → human drop 0.806 → 0.518 (28.8 pp) | UNVERIFIED |
+| v7 dev 0.761 (threshold 0.738); synthetic test 0.771 (+0.034 [−0.012, +0.083]); MRR, Hit@10, nDCG@10 numbers | Re-scored 2026-12-08 with `scripts/score_k7.py` from the team-supplied `result_k7.json` and the stage-3 `result_k3.json` (output in `logs/raw_stage7/score_out_k7_synthetic.txt`): dev depth-50 trained = 0.761; best untrained config 0.723 + 0.015 = 0.738 → adopted; test 0.771 vs strongest opponent 0.737, +0.034 [−0.012, +0.083], 17 up / 11 down, inconclusive; MRR +0.145 [+0.085, +0.206]. Hit@10 / nDCG@10 were not checked individually | CONFIRMED (Recall@10, CI, MRR); other metrics not checked |
+| Human-authored: 0.518 vs 0.452 (+0.065, CI [+0.028, +0.109], 14 up / 2 down / 68 tied), Bonferroni, cluster, exclusions | The scorer is now included (`scoring/score_k7h.py`, `scoring/k7h_extra.py`, `analysis/*.py`). The 120-query scores exist in `result_k7.json` (`rr8`, `rr8T`, `khum`) but re-scoring needs the private answer key (`key_비공개.json`, hid → kid) and the later `result_k7h.json`, which were not supplied; `score_k7.py` stops with FileNotFoundError at its human-query part for the same reason | UNVERIFIED (code present, inputs missing) |
+| LLM → human drop 0.806 → 0.518 (28.8 pp) | needs the human-query scores (see above); 0.806 not located in the synthetic output either | UNVERIFIED |
 | Leakage audit (3-gram overlap 0.143; seen/unseen statutes) | UNVERIFIED |
 | Depth-controlled comparison (k = 50 vs 100), error tracing (146/20/3/5/47 of 221), Table 5 breakdown | UNVERIFIED |
 | Word-overlap 0.125 vs 0.115, length 71 vs 124 chars, ≤39-char queries 0.357, tertiles, statute-type splits | UNVERIFIED |
